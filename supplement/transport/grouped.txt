@@ -1,0 +1,1 @@
+paired {'groups': 1543, 'tight_groups': 30, 'cases': 288, 'edges': 29606, 'tight': 18, 'physical': 32102, 'prefixes': 18404, 'multiple': 1681, 'handoffs': 4628}

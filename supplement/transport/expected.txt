@@ -1,0 +1,12 @@
+sharp {'cases': 15, 'edges': 255, 'collapsed': 0, 'releases': 120, 'tight': 15}
+dense {'cases': 75, 'edges': 4029, 'collapsed': 354, 'releases': 383, 'tight': 2}
+random {'cases': 525, 'edges': 17145, 'collapsed': 1123, 'releases': 1963, 'tight': 58}
+star-cycles {'cases': 70, 'edges': 2465, 'collapsed': 405, 'releases': 490, 'tight': 3}
+path-cycles {'cases': 130, 'edges': 3967, 'collapsed': 275, 'releases': 802, 'tight': 0}
+shortcuts {'cases': 144, 'edges': 5064, 'collapsed': 342, 'releases': 798, 'tight': 0}
+remote {'cases': 144, 'edges': 3892, 'collapsed': 377, 'releases': 885, 'tight': 0}
+multi-tail {'cases': 144, 'edges': 2807, 'collapsed': 458, 'releases': 817, 'tight': 0}
+different-start {'cases': 102, 'edges': 204, 'collapsed': 0, 'releases': 102, 'tight': 0}
+small {'cases': 162, 'edges': 1595, 'collapsed': 92, 'releases': 283, 'tight': 30}
+excluded leaf graphs 10
+total {'cases': 1511, 'edges': 41423, 'releases': 6643, 'tight': 108, 'collapsed': 3426}

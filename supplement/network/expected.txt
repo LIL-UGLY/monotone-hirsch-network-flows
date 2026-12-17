@@ -1,0 +1,4 @@
+networks {'active_free': 896, 'components': 532, 'distinct': 528, 'edges': 643, 'flat': 234, 'hidden': 828, 'increments': 755, 'instances': 1200, 'internal_low_head': 621, 'pivots': 643, 'saturate': 523, 'ties_at_entry': 9, 'zero_jump': 1}
+tables {'active_free': 0, 'components': 1047, 'distinct': 1027, 'edges': 2138, 'flat': 713, 'hidden': 1947, 'increments': 3449, 'instances': 1200, 'internal_low_head': 1980, 'pivots': 2180, 'saturate': 586, 'ties_at_entry': 153, 'zero_jump': 81}
+serial {'active_free': 0, 'components': 64, 'edges': 128, 'flat': 0, 'hidden': 128, 'increments': 64, 'instances': 64, 'internal_low_head': 128, 'pivots': 128, 'saturate': 64, 'ties_at_entry': 64, 'zero_jump': 64}
+products PASS

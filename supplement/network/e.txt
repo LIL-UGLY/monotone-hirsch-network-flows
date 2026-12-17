@@ -1,0 +1,2 @@
+square [(0, 1, 0, 1, 0, 0), (0, 1, 1, 0, 1, 1), (1, 0, 0, 1, 1, 1), (1, 0, 1, 0, 2, 2)] facet arcs {0, 1, 2, 3} ever tight {0, 1, 2, 3}
+{'A_steps': 703, 'cases': 471, 'unbounded': 51, 'initial_free': 131, 'pruned': 38, 'hidden': 601, 'v_degenerate': 37, 'steps': 709, 'nonfacet_hidden': 564, 'dup': 66} PASS

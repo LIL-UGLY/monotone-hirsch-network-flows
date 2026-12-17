@@ -1,0 +1,3 @@
+complete graph 2 3 6 6
+complete graph 3 4 96 288
+[('bfs', 9150), ('extra', 4000), ('paths', 10184), ('pivots', 40075), ('rational', 192), ('reduction', 842), ('suboptimal', 182)]

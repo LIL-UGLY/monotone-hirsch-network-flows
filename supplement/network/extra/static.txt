@@ -1,0 +1,7 @@
+nodes 2 ambient arcs 2 positive-support graphs 1
+nodes 3 ambient arcs 6 positive-support graphs 21
+nodes 4 ambient arcs 12 positive-support graphs 1687
+nodes 3 ambient arcs 11 positive-support graphs 1159
+nodes 5 ambient arcs 6 positive-support graphs 3
+{'repeated_nonfacet_graphs': 121, 'runs': 5742, 'bounds': 39096, 'retained': 28084, 'dropped': 11012}
+PASS

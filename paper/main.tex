@@ -1,0 +1,982 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={},pdfcreator={LaTeX}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{auxprop}{Proposition}[section]
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=4000 \widowpenalty=4000
+\author{}
+\date{}
+\title{Monotone Hirsch Bounds and Shortest Pivot Paths\\in Network Flow Polyhedra}
+% RC2-BEGIN design
+% Typography shared by the anonymous manuscript and the named preprint.
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{173955}
+\definecolor{Flow}{HTML}{12547B}
+\definecolor{Stop}{HTML}{A33D2F}
+\definecolor{Note}{HTML}{435766}
+\definecolor{Rule}{HTML}{A3B4BE}
+\definecolor{PaperBlue}{HTML}{EDF3F6}
+\definecolor{PaperRed}{HTML}{FAEBE7}
+\hypersetup{pdftitle={Monotone Hirsch Bounds and Shortest Pivot Paths in Network Flow Polyhedra}}
+\ifdefined\RCauthor
+  \hypersetup{pdfauthor={\RCauthor}}
+\fi
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\textfloatsep}{15pt plus 2pt minus 3pt}
+\setlength{\intextsep}{14pt plus 2pt minus 3pt}
+\setlength{\floatsep}{13pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.65}
+\renewcommand{\textfraction}{.1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+ {-3.1ex plus -.8ex minus -.2ex}{1.6ex plus .2ex}{\normalfont\Large\bfseries\color{Ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}%
+ {-2.5ex plus -.6ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\def\ps@rcpaper{%
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{Note}%
+    \nouppermark\hfil\color{Ink}\bfseries\thepage}\vskip4pt\color{Rule}\hrule height .4pt}}%
+ \let\@evenhead\@oddhead
+ \def\sectionmark##1{\markboth{\thesection\quad ##1}{}}%
+ \def\subsectionmark##1{}}
+\def\nouppermark{Monotone Hirsch Bounds and Shortest Pivot Paths}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}%
+ {2.0ex plus .5ex minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\pagestyle{rcpaper}
+\long\def\@makecaption#1#2{%
+ \vskip\abovecaptionskip
+ \begingroup\small\noindent\textcolor{Ink}{\sffamily\bfseries #1.}\enspace #2\par\endgroup
+ \vskip\belowcaptionskip}
+\makeatother
+\renewcommand{\maketitle}{%
+ \vspace*{.55in}
+ \begin{center}
+ {\color{Ink}\resizebox{.985\linewidth}{!}{\bfseries\LARGE
+ \shortstack{Monotone Hirsch Bounds and Shortest Pivot Paths\\[4pt]in Network Flow Polyhedra}}}\par
+ \ifdefined\RCauthor
+ \vspace{24pt}{\large\RCauthor\par}\vspace{4pt}{\color{Note}\RCaffil\par}
+ \vspace{9pt}{\small\RCdate\par}
+ \else
+ \vspace{21pt}{\sffamily\small\color{Note}Anonymous manuscript\par}
+ \fi
+ \end{center}
+ \vspace{24pt}}
+\renewenvironment{abstract}
+ {\begin{center}\begin{minipage}{.91\linewidth}
+ \setlength{\parindent}{0pt}\setlength{\parskip}{7pt}\linespread{1.055}\selectfont
+ {\color{Ink}\hrule height .8pt}\vspace{10pt}
+ {\large\bfseries\color{Ink}Abstract}\par}
+ {\par\vspace{9pt}{\color{Rule}\hrule height .4pt}
+ \vspace{7pt}\small{\sffamily\bfseries\color{Ink}Keywords}\enspace
+ Network flows, monotone diameter, transportation polytopes, APX-hardness.
+ \end{minipage}\end{center}}
+\newcounter{rcalgorithm}
+\newcounter{rcstep}
+\newenvironment{rcprocedure}[2]{%
+ \begin{figure}[!htbp]\refstepcounter{rcalgorithm}\label{#1}\setcounter{rcstep}{0}%
+ \parindent=0pt \small
+ {\color{Ink}\hrule height .8pt}\vspace{5pt}%
+ {\sffamily\bfseries\color{Ink}Algorithm \thercalgorithm\quad #2}\par\vspace{4pt}%
+ {\color{Rule}\hrule height .35pt}\vspace{4pt}}
+ {\par\vspace{5pt}{\color{Ink}\hrule height .6pt}\end{figure}}
+\newcommand{\rcstep}[2][0]{\par\vspace{2pt}\stepcounter{rcstep}%
+ \hangindent=\dimexpr 1.65em+#1em\relax
+ \makebox[1.65em][l]{\sffamily\scriptsize\color{Note}\thercstep}\hspace*{#1em}#2}
+\newcommand{\rcword}[1]{\textcolor{Ink}{\bfseries #1}}
+\tikzset{rcpoint/.style={circle,draw=Ink,fill=white,inner sep=0pt,minimum size=16pt,line width=.7pt},
+ rcflow/.style={->,>=stealth,line width=1pt,draw=Flow,shorten <=1pt,shorten >=1pt},
+ rclabel/.style={font=\sffamily\small,text=Ink},
+ rctitle/.style={font=\sffamily\small\bfseries,text=Ink}}
+\renewcommand{\arraystretch}{1.15}
+% RC2-END
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\begin{abstract}
+How many edge pivots suffice to reach a given optimal network flow without decreasing the objective? We construct a path of length at most $f-D\le 5D$. Here $D$ is the dimension of the smallest face containing both vertices and $f$ is its number of facets. The bound allows degeneracy, ties and unbounded feasible regions. It implies a monotone diameter of at most $r+n-1$ for $r$ by $n$ transportation polytopes. The pivot rule enters only arcs of a target tree. A threshold on each directed tree edge dominates the sum of all subsequent thresholds along any simple continuation, preventing repeated entry.
+
+On a nondegenerate transportation table, each pivot opens one cell. A path must open the $D$ missing target cells. How costly are the extra pivots? For a unique optimum our path improves the objective strictly and has length at most five times the undirected distance. Yet minimizing the number of pivots is APX-complete for each of three rules allowing arbitrary, nondecreasing or strictly improving steps. This holds on one uniform $r$ by $(4r-1)$ table per size with a fixed target and binary reward. Only the start varies. We encode a graph of maximum degree three so that the minimum number of extra pivots equals its vertex cover number, even for paths that leave the common face.
+\end{abstract}
+\begin{center}
+\begin{minipage}{.91\linewidth}
+\small\setlength{\parindent}{0pt}
+{\sffamily\bfseries\color{Ink}Guide to the proofs}\par\vspace{5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\textbf{Pivot rule} & Target entries and the one-entry bound & \S\S\ref{std}--\ref{barrier}\\[3pt]
+\textbf{Approximation} & Direct pivots on nondegenerate tables & \S\ref{approx}\\[3pt]
+\textbf{Hardness} & Exact cost of restoring shared cells & \S\S\ref{construction}--\ref{complexity}\\[3pt]
+\textbf{General networks} & Lifting, projection and sparse output & \S\S\ref{build}--\ref{core}
+\end{tabular*}
+\end{minipage}
+\end{center}
+\clearpage\setcounter{page}{1}
+\section{Introduction}
+One simplex pivot in a nondegenerate transportation table opens exactly one previously empty cell. Reaching a prescribed optimum therefore takes at least as many pivots as there are missing target cells. The difficulty is that a cell shared by the two endpoints may have to disappear along the way. Can we limit the number of restorations while improving the objective? How hard is it to choose which cells to restore?
+
+We first address the path construction in a more general setting. A network flow polyhedron $P$ is given by node balances and individual arc bounds in a finite directed multigraph. Bounds on either side can be absent. A pivot here is a traversal of a whole one-dimensional face between vertices. We count changes of vertices, excluding changes of basis that leave the point fixed. Let $F=F(x,v)$ be the smallest face containing the specified vertices, let $D=\dim F$ and let $f(F)$ count distinct facets relative to its affine hull. For a linear reward $c$ write $d_0,d_{\ge},d_{>}$ for the minimum number of edges from $x$ to $v$ in the full graph with no restriction, with nondecreasing reward and with strictly increasing reward, respectively.
+
+\begin{theorem}[Local monotone Hirsch bound]\label{thm}
+If $v$ maximizes $c$ on $P$, there is a nondecreasing edge path in $F$ from $x$ to this particular $v$ of length
+\[
+ L\le f(F)-D\le 5D,\qquad f(F)-D\le f(P)-\dim P .
+\]
+For $N$ nodes and $M$ arcs with at most one bound per arc, the cost is $O(M+N^2)$ arithmetic operations and comparisons with sparse output. For arbitrary bounds the cost is $O(M+N+D^2+Z)$, where $Z$ counts changed original flow entries over all steps. Both endpoints are supplied.
+\end{theorem}
+These bounds count exact arithmetic operations and comparisons. The powers of two used below can take linearly many bits in the size of the working network. Section~\ref{count} gives a polynomial bit-time bound for explicitly encoded rational data.
+\begin{corollary}[Transportation]\label{tr}
+For a transportation polytope with $r$ rows and $n$ columns, or any support face, the same path also satisfies
+\[
+ L\le \min\{r+n-1,\ D+2\min(r-1,n-1)\}.
+\]
+\end{corollary}
+For a complete table this takes $O((r+n)^2)$ operations given the endpoints. All numerical input for the complexity statements below is rational, explicitly encoded in binary. The geometric bounds also hold over the reals.
+
+The path problems take explicit vertices as input and ask for an explicit list of adjacent vertices. For the two monotone versions we are given the reward and an optimal destination, required to be unique for strict improvement. We return the empty path when $x=v$. For conventions requiring positive costs in NPO, take $x\ne v$ in the optimization problems and $m\ge1$ in the reduction. The geometric statements include the zero cases.
+
+Call a complete transportation table with positive margins \emph{nondegenerate} when every vertex has spanning-tree support in the bipartite row-column graph. Write $B_{r,n}$ for the complete table with all row sums $n$ and all column sums $r$.
+
+\begin{theorem}[Approximation and complexity]\label{classification}
+On nondegenerate transportation tables with $v$ the unique maximizer, one can construct in polynomial time a strictly improving path of length $L$ satisfying
+\[
+              D\le d_0\le d_{\ge}\le d_{>}\le L\le5D .
+\]
+For a specified tied optimum the guarantee becomes $D\le d_0\le d_{\ge}\le L\le 5D$. On the family $B_{r,4r-1}$, $r\ge3$, all three shortest-path construction problems are APX-complete under PTAS reductions. This holds even when the only input besides the size is an arbitrary starting vertex, with a fixed unique optimal target and a fixed binary reward for each size.
+\end{theorem}
+
+\begin{theorem}[Exact excess]\label{exact}
+For a simple graph $G$ on $r-1$ vertices of maximum degree at most three with $m$ edges, we construct a starting vertex on $B_{r,4r-1}$ by disjoint transpositions of target columns. With $\tau(G)$ the minimum vertex cover size,
+\[
+              D=2m,\qquad d_0=d_{\ge}=d_{>}=D+\tau(G).
+\]
+Any undirected path of length $L$ yields a cover of size at most $L-D$. Every cover of size $k$ yields a strictly improving path of length at most $D+k$. Both maps run in time polynomial in the combined input length, including the supplied path or cover. Every undirected shortest path stays in $F$.
+\end{theorem}
+
+\paragraph{What do the extra pivots buy?}
+Consider any edge path $\mathcal P$ between the two vertices of a nondegenerate table, even if it leaves $F$. Mark the first entry of each cell in $\supp(v)\setminus\supp(x)$. Lemma~\ref{entry} shows that there are exactly $D$ marks, all on different steps. Call the number of unmarked steps the \emph{excess} of the path,
+\[
+  E(\mathcal P)=L(\mathcal P)-D .
+\]
+The two results ask how far one can control this same quantity.
+
+\emph{Construction.} The direct pivot rule enters only target cells, each at most once. Every unmarked step therefore restores a cell shared by the endpoints. The facet count bounds these restorations by $f(F)-2D$.
+
+\emph{Optimization.} In the reduction, a path may trade restorations for detours through other cells. Even with this freedom, the minimum excess equals $\tau(G)$ under each of the three path rules. The reduction ensures $D=2m\le6\tau(G)$, so hardness survives when the approximation ratio is measured on the full length $D+E(\mathcal P)$.
+
+\paragraph{Why an arc enters at most once.}
+A nondegenerate network vertex has a tree of open arcs. We assign prices using the target tree and orient the current tree towards a moving root. The rule enters only target arcs. Each direction of a target arc carries a threshold, larger than the sum of all subsequent thresholds along any simple continuation in the target tree. Before entry, the head has a path on its side of the cut to unfinished work. Its potential height must therefore lie below the threshold. Entry followed by a reversal would raise that height permanently to at least the threshold. A single update of the potentials finds a pivot in one tree scan.
+
+\paragraph{Degeneracy.} Relaxing every bound can create new facets and spoil the bound in terms of the original face. We choose the relaxation sizes using both endpoints. A redundant bound that could become tight in the limit is controlled by a cut identity expressing its slack as a sum of facet slacks. The relaxation of that bound dominates the combined relaxations of the summands. This lets us count pivots using the original facets without enumerating them. In a connected standard network with $n$ nodes, $m$ arcs and $f_0$ facets, at least $m-f_0$ arcs stay open. The target tree therefore has at most $(n-1)-(m-f_0)=f_0-(m-n+1)$ arcs available for entry.
+
+\paragraph{Why choosing restorations is hard.} The reduction uses a star of shared columns. Exchanging two private columns at different leaves requires either losing a shared entry or passing through other rows. Each uncovered edge forces \emph{two} distinct detour entries. In the other direction a single lost entry can pay for all swaps assigned to one leaf. We transfer the imbalance from one pair of columns to the next before restoring the shared entry.
+% RC2-BEGIN rctable
+\begin{table}[!htbp]
+\centering\small
+\caption{Prior bounds and the results here. The endpoints are supplied.}
+\label{rc:results}\vspace{5pt}
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}p{.191\linewidth}@{\hspace{.03\linewidth}}p{.332\linewidth}@{\hspace{.03\linewidth}}p{.417\linewidth}@{}}
+\toprule
+\rcword{Setting} & \rcword{Earlier work} & \rcword{This paper}\\
+\midrule
+\raggedright Network flows & \raggedright Undirected Hirsch bound for bounded flows~\cite{bdf}
+ & \raggedright At most $f(F)-D$ nondecreasing steps even for unbounded $P$ (Thm.~\ref{thm}).\tabularnewline[4pt]
+Transportation & \raggedright Two-row monotone bound \cite{bdfm} and a linear conjecture \cite{bdl}
+ & \raggedright At most $r+n-1$ steps for an $r$ by $n$ table (Corollary~\ref{tr}).\tabularnewline[4pt]
+Shortest paths & \raggedright NP-hardness on simple polytopes~\cite{bs}
+ & \raggedright 5-approximation and APX-completeness on $B_{r,4r-1}$ with fixed target and reward (Thms.~\ref{classification} and~\ref{exact}).\tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+% RC2-END
+
+\paragraph{Diameter and monotonicity.}
+The Hirsch bound fails for unbounded polyhedra by Klee and Walkup~\cite{kw} and for bounded polytopes by Santos~\cite{santos}. Todd~\cite{todd} had already shown that requiring monotonicity can violate the bound even on a bounded polytope. For transportation polytopes, Brightwell, van den Heuvel and Stougie~\cite{bhs} proved a linear undirected bound. Hurkens improved it to $4(r+n-2)$, as reported by De Loera and Kim~\cite[Theorem 2.20]{dk}.
+
+Borgwardt, De Loera and Finhold \cite[Theorems 1 and 2]{bdf} proved the undirected Hirsch bound for bounded network flows within the common face. Their construction need not respect a prescribed reward. Borgwardt, De Loera, Finhold and Miller \cite[Section 5]{bdfm} treated two-row monotone paths and discussed the $r+n-1$ estimate.
+
+Blanchard, De Loera and Louveaux~\cite[Definitions 1.1--1.2 and Conjecture 4.2]{bdl} ask for a linear bound on the monotone diameter of transportation polytopes. They orient edges using objectives that distinguish all vertices. For each such objective they take the maximum, over starting vertices, of the shortest directed distance to the optimum, then maximize over objectives. Reverse the sign for minimization. Under their hypothesis every nondecreasing edge of Corollary~\ref{tr} is strictly improving. Both maxima are therefore bounded by $r+n-1$. With ties, our statement still allows the choice of any optimal destination, with flat steps permitted.
+
+Our eligible nodes and root changes adapt Orlin's premultiplier method \cite{orlin}, which already gives polynomial pivot bounds for network optimization. We use directional thresholds on the destination tree to charge each entering arc once, while keeping the given objective. We use the degree count underlying quiver reductions of Domokos and Jo\'o \cite[Section 4]{dj}. For bounded flows the undirected dimension estimate also follows by combining graph compression with \cite{bdf}. Our approximation constructs an improving path and compares it even to undirected distance.
+
+\paragraph{Shortest paths.}
+De Loera, Kafer and Sanit\`a~\cite{dks} proved NP-hardness for finding a shortest monotone path from a given start to an optimum of a general linear program. They ruled out approximation factors strictly better than two unless $\mathrm P=\mathrm{NP}$. Here we require simplicity and fix a unique optimum in the hard instances. Black and Steiner~\cite[Theorems 1.1 and 1.3]{bs} proved NP-hardness for simple polytopes. In their concluding discussion~\cite[Section 5, p.~28]{bs}, they ask whether the shortest-path problem is APX-hard and note that their reduction permits efficient construction of a path within one edge of optimum. This additive gap alone yields no fixed relative gap as the distance grows. Theorems~\ref{classification} and~\ref{exact} give an affirmative answer for explicit inequalities. Dorfer~\cite{dorfer} proved NP-completeness of flip distance for convex polygon triangulations, the graph distance problem on associahedra.
+
+The connection between vertex cover and multicut on a star is classical \cite[Proposition 3.1]{gvy}. Cardinal and Steiner \cite[proof of Theorem 4.3, Claim 5.4]{cs} already encode $12m+2\tau(G)$ in distances on hypergraphic polytopes. We explain in Appendix~\ref{comparison} why those particular polytopes need not be simple. Here simplicity holds at every vertex and the graph is encoded entirely in one endpoint.
+
+For bipartite perfect matching polytopes, Cardinal and Steiner~\cite[Theorem 1]{matching} show that, unless $\mathrm P=\mathrm{NP}$, no polynomial-time algorithm can always produce a path of bounded constant length even when the input vertices are promised to be at distance two. Under the same assumption, Livanos and Ma~\cite[Theorem 1.1]{lm} rule out even a deterministic polynomial-time one-sided $C N^{1-\epsilon}$-approximation of the distance for fixed $C>0$ and $0<\epsilon<1$, where $N$ is the number of graph vertices. These are transportation problems with unit margins and an input-dependent support graph. Their matching supports need not span a tree. The entry bound below explains why the nondegenerate regime permits a different algorithmic conclusion. Cardinal et al.\ \cite[Corollaries 2 and 3]{independent} prove logarithmic inapproximability for explicit $0/1$ polytopes via independent sets. Simplicity is a substantive restriction there. An induced three-vertex path gives a square pyramid face by setting the other coordinates to zero. Without such a path the graph is a disjoint union of cliques and its independent set polytope is a product of simplices.
+
+\paragraph{Organization.}
+The pivot rule in Sections~\ref{std} and~\ref{barrier} has two uses. On a nondegenerate table it gives the approximation in Section~\ref{approx} directly. This suffices for APX membership, independent of the lifting argument. The reduction in Sections~\ref{construction}--\ref{complexity} proves hardness. To follow the proof of Theorem~\ref{thm} instead, continue from Section~\ref{approx} to Sections~\ref{build}--\ref{core}.
+
+Appendices~\ref{blocks}--\ref{widthapp} study the sharper estimate $L\le D+r-1$, open in general. The paired transfers and the lower bound in Appendices~\ref{balanced} and~\ref{lower} generalize the two halves of the reduction. The main proofs are independent of the appendices.
+
+\section{The standard network}\label{std}
+Consider a connected network on $N$ nodes. Some arcs are free, with no bounds. Each other arc has a lower bound and no upper bound. Assume at first that at every vertex the open arcs form a spanning tree, where a free arc is always open. The case of one node with no possible move is immediate. We can exclude loops in the tree argument: a free loop prevents vertices, and a lower-bounded loop has its lower-bound value at every vertex and can be fixed there. Let $k$ count free arcs.
+
+If the reward $c$ already exposes $v$ uniquely, keep it. Otherwise let $I(v)$ index the lower bounds tight at $v$, with values $\ell_e$. Refine $c^\top y$ by subtracting $\varepsilon\sum_{e\in I(v)}(y_e-\ell_e)$ for small $\varepsilon>0$. Only $v$ has zero total slack on these bounds, since the remaining coordinates lie on its open tree. Every nonzero recession direction is strictly unfavorable under the refinement. Indeed, its primary gain is nonpositive and some tight coordinate must increase. There are finitely many signed simple cycles, including parallel two-cycles, so $\varepsilon$ can preserve every nonzero primary cycle sign.
+
+Write $A$ for the open tree at $v$ and $T$ for the current open tree. Subtract node prices to obtain zero reward along $A$. Call its arcs neutral. All other arcs are ordinary and have a strictly positive reward $g_e$ for motion towards their lower bound: releasing such an arc at $v$ with tree compensation is feasible for a short distance and must decrease the refined reward. For parallel arcs the physical index is implicit in a direction. An ordinary arc is frozen as soon as it is at its lower bound, even initially. A live ordinary arc is therefore in $T$. If none are live, the remaining difference to $v$ is supported on $A$ and vanishes. Assume there is at least one ordinary arc and let $\delta=\min_e g_e>0$ over the ordinary arcs.
+
+Use a directed graph $G$ on the nodes:
+\begin{itemize}
+\item include each live ordinary arc only in its direction towards its lower bound, called its forward direction;
+\item include each direction of a neutral arc in which its own bound permits positive motion, ignoring balance for this test.
+\end{itemize}
+Directions always refer to actual flow changes, so a decrease is represented by the reversal of a physical arc. We will allow compensating motion on open tree edges in either direction.
+\begin{lemma}\label{access}
+Before termination every node has a simple path in $G$ consisting of neutral directions to the tail of some live forward ordinary arc. If a neutral chord $u\to v'$ is at its lower bound, such a path from $v'$ stays on the $v'$ side of $A-uv'$.
+\end{lemma}
+\begin{proof}
+The difference from the current flow to the target is a circulation. Orient its nonzero entries by sign. It uses every live ordinary arc in its forward direction and lies in $G$. Each such arc thus lies on a directed cycle. Since open neutral arcs are bidirectional, the endpoints of each edge of $T$ are mutually reachable. Thus $G$ is strongly connected. Follow a simple path towards a live tail and stop at the first such tail. It uses only neutral arcs. From $v'$ it cannot leave the stated side, since the reverse of the chord is absent and $A$ is a tree.
+\end{proof}
+
+\section{A single barrier}\label{barrier}
+For each direction $i\to j$ of a neutral edge let $s_{ij}$ be the number of nodes on the $j$ side when this edge is removed from $A$. Set
+\[
+ \eta=2^{-N}\delta,\qquad w_{ij}=2^{s_{ij}-1}\eta .
+\]
+Along any simple path of neutral edges, these directed side sizes strictly decrease. In particular the sum of the weights on a path is less than $\delta$. After traversing $i\to j$ the remaining path has weight strictly below $w_{ij}$.
+
+Root $T$ and direct its edges towards the root. For a signed direction write $g_{ij}$ for its reward after subtraction of the target prices. Choose potentials $p$ so that initially every tree direction has zero adjusted reward and $\max_i p_i=0$. Solve $p_i=p_j-g_{ij}$ recursively from parent $j$ to child $i$, then translate all potentials by the same constant. Maintain
+\[
+ g_{ij}+p_i-p_j\ge0\quad\text{on tree directions towards the root}.
+\]
+Call the nodes connected to the root by zero adjusted tree edges eligible. They form a subtree $S$ containing the root. Write $h_i=\max(0,p_i)$. Our other invariants are
+\begin{align}
+ p_i&\le0 &&\text{at the tail of every live forward ordinary arc},\label{tail}\\
+ h_i&\le h_j+w_{ij} &&\text{for every neutral direction in }G.\label{height}
+\end{align}
+They hold initially. By Lemma~\ref{access}, while a live arc remains, they imply
+\begin{equation}\label{global}
+ h_i<\delta\ \text{for all }i,\qquad h_j<w_{ij}\ \text{if }i\to j\text{ is a neutral chord at its bound}.
+\end{equation}
+The first bound follows by summing the height inequalities to a live tail of height zero. For the second bound the path starts on the $j$ side and can be prefixed by $i\to j$ in the target tree.
+
+\paragraph{Pivot rule.}
+Stop when no ordinary arc is live. If a nontree neutral arc $i\to j$ has $i\in S$ and $h_i=h_j+w_{ij}$, pivot by increasing it as far as possible. Make the tail of the blocking edge in the direction of the pivot the new root.
+\begin{lemma}\label{pivot}
+Such a pivot is strictly improving for the refined reward, preserves all three invariants and traverses a whole edge.
+\end{lemma}
+\begin{proof}
+Reroot first at $i$, which reverses only zero tree edges. The entering direction has adjusted reward $p_i-p_j\ge w_{ij}>0$. The return path from $j$ to $i$ in $T$ is directed towards $i$, so every used direction has nonnegative adjusted reward. The potentials cancel in the sum. The pivot is positive and finite, for otherwise we would have a strictly improving recession direction.
+
+Only a tree plus one chord varies. Fixing all other nontree arcs at their bounds cuts out a face of dimension one, since the cycle rank is one and positive motion is possible. Its other endpoint is a vertex. Precisely one edge blocks there by the open-tree hypothesis.
+
+The pivot leaves $p$ unchanged. Write $a\to b$ for the blocking direction on the cycle of motion. Deleting it leaves a directed path from $b$ to $a$ whose arcs all have nonnegative adjusted reward. Every branch off the cycle still points to its attachment vertex, so the new tree points toward $a$ and satisfies the rooted condition. The live ordinary set can only shrink. The only possible new neutral direction is $j\to i$, the reverse of the entering chord. It satisfies \eqref{height} since $h_i=h_j+w_{ij}$.
+\end{proof}
+% RC2-BEGIN rcpivot
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \shift/\k in {0/a,5.12/b,10.24/c}{
+ \begin{scope}[xshift=\shift cm]
+ \node[rcpoint] (\k-i) at (0,1.7) {$i$};
+ \node[rcpoint] (\k-j) at (2.9,1.7) {$j$};
+ \node[rcpoint] (\k-k) at (2.9,0) {$k$};
+ \node[rcpoint] (\k-u) at (0,0) {$u$};
+ \end{scope}}
+\foreach \x/\name in {1.45/{(a) Current flow},6.57/{(b) Unit pivot},11.69/{(c) Target flow}}{
+ \node[rctitle] at (\x,2.41) {\name};}
+\draw[rcflow] (a-i)--node[left] {$2$} (a-u);
+\draw[rcflow] (a-u)--node[below] {$3$} (a-k);
+\draw[rcflow,draw=Stop] (a-k)--node[right] {$1$} (a-j);
+\draw[rcflow,dashed] (a-i)--node[below] {$0$} (a-j);
+\draw[rcflow,dashed] (b-i)--node[below] {$+1$} (b-j);
+\draw[rcflow,draw=Stop] (b-j)--node[right=4pt,text=Stop] {$-1$} (b-k);
+\draw[rcflow] (b-k)--node[below] {$-1$} (b-u);
+\draw[rcflow] (b-u)--node[left] {$-1$} (b-i);
+\draw[Stop,line width=1.2pt] (7.87,.70)--(8.17,1.00);
+\draw[rcflow] (c-i)--node[left] {$1$} (c-u);
+\draw[rcflow] (c-u)--node[below] {$2$} (c-k);
+\draw[rcflow] (c-i)--node[below] {$1$} (c-j);
+\node[rclabel] at (1.45,-.81) {Root $i$};
+\node[rclabel] at (6.57,-.81) {$k\to j$ blocks};
+\node[rclabel] at (11.69,-.81) {New root $j$};
+\end{tikzpicture}
+\caption{One pivot with zero lower bounds and reward $-x_{kj}$. The dashed chord $i\to j$ enters. Panels (a) and (c) show physical flows. In (b) arrows follow the cycle of motion, while signs refer to the physical arcs. The motion $j\to k$ empties $k\to j$, so its tail $j$ becomes the root.}
+\label{rc:pivot}
+\end{figure}
+% RC2-END
+
+\paragraph{Finding the next pivot in one scan.}
+The following update replaces incremental changes of the eligible subtree. Let $G_i$ be the sum of signed rewards on the path from $i$ to the root in $T$, without the potentials. For every neutral nontree arc $i\to j$ satisfying $G_j-G_i\ge w_{ij}$ form a key. Set
+\[
+ \lambda=\min_{i\to j:\ G_j-G_i\ge w_{ij}}(G_i+h_j+w_{ij}),
+ \qquad p'_u=\max(p_u,\lambda-G_u),
+\]
+where the minimum runs only over those chords. Take any minimizing chord after updating the potentials.
+\begin{lemma}\label{jump}
+If an ordinary arc is live, this minimum exists. The updated potentials preserve all invariants and the chosen chord satisfies the pivot rule.
+\end{lemma}
+\begin{proof}
+\emph{Existence of a candidate.} A directed simple cycle of $G$ through a live ordinary direction exists by the circulation in Lemma~\ref{access}. With $q\ge1$ ordinary directions, its signed reward is at least $q\delta$. With prices $-G_i$ all tree directions have adjusted reward zero. Thus its reward is the sum of $G_j-G_i$ on the nontree neutral chords of the cycle. Between successive ordinary directions lie $q$ possibly empty simple paths in $A$, each of total weight less than $\delta$. The chord weights therefore sum to less than $q\delta$, proving existence.
+
+\emph{Eligibility.} The quantity $p_u+G_u$ is nonincreasing towards the root. Every key is at least $p_i+G_i$ by \eqref{height}. Replacing these quantities by their maxima with $\lambda$ preserves the rooted condition and sets the root potential to $\lambda$. Along the path from a minimizing tail $i$ to the root, every old value $p_u+G_u$ is at most $\lambda$. All updated values on that path therefore equal $\lambda$. For a minimizing chord we have $p'_i=h_j+w_{ij}$ and $\lambda-G_j\le h_j$. Consequently $h'_j=h_j$ and $i$ is eligible, with the required equality of heights.
+
+\emph{Neutral directions.} On a neutral tree edge both endpoints have the same $G$ value, so imposing the same lower floor on their heights preserves both directed inequalities. On a candidate chord $u\to v'$ we have $\lambda-G_u\le h_{v'}+w_{uv'}$ by minimality. On any other chord $\lambda-G_u<\lambda-G_{v'}+w_{uv'}$. Since $h'_i=\max(h_i,\lambda-G_i)$, this proves \eqref{height} everywhere.
+
+\emph{Ordinary directions.} Let $H$ be the largest updated height of a live forward ordinary tail. Lemma~\ref{access} and the updated neutral inequalities give $h'_j<H+\delta$ at every node. If $H>0$, a maximizing tail $i$ has risen from nonpositive potential, so $p'_i+G_i=\lambda$ and $i$ is eligible. Its forward ordinary direction has adjusted reward at least $\delta+H-p'_j>0$. This is impossible on an open tree edge leaving an eligible node: the direction to its parent has zero adjusted reward, and a direction to a child has nonpositive adjusted reward. This proves \eqref{tail}.
+\end{proof}
+% RC2-BEGIN rca1
+\begin{rcprocedure}{rc:single}{Single-barrier pivoting on a standard network}
+\rcword{Input}\quad Open trees $T,A$, flows and reward as in Section~\ref{std}. See Figure~\ref{rc:pivot} for one step.
+\rcstep{Refine the reward if needed and subtract target prices. Choose a root of $T$.}
+\rcstep{Solve $p_u=p_z-g_{uz}$ for each child $u$ of $z$, then shift to $\max p=0$.}
+\rcstep{If no ordinary arc is live, return the current flow. Compute $\delta$ and all $w_{ij}$.}
+\rcstep{\rcword{While} an ordinary arc is live, do the following.}
+\rcstep[1]{Compute $G_u$ on paths to the current root and set $h_u=\max(0,p_u)$ for all $u$.}
+\rcstep[1]{Among chords $i\to j$ of $A\setminus T$ with $G_j-G_i\ge w_{ij}$, minimize $G_i+h_j+w_{ij}$.}
+\rcstep[1]{Let $\lambda$ be this minimum. Set $p_u\gets\max(p_u,\lambda-G_u)$ for every $u$.}
+\rcstep[1]{Reroot at $i$. Take a maximal step along $i\to j$ and the tree path from $j$ back to $i$.}
+\rcstep[1]{Exchange the blocker for the chord. Root at the blocking tail in the direction of motion. Output the changes.}
+\end{rcprocedure}
+% RC2-END
+\begin{lemma}\label{once}
+Every neutral arc enters at most once.
+\end{lemma}
+\begin{proof}
+During a pivot the potentials are fixed. Between pivots, Lemma~\ref{jump} replaces each potential by the larger of two values, one of which is its old value. Thus $p$ and $h$ are nondecreasing at each node.
+
+Suppose $i\to j$ enters. Then $h_i\ge w_{ij}$. A positive step opens it because it has no upper bound. For it to enter again, some pivot must first decrease its flow. On that pivot the direction $j\to i$ has nonnegative adjusted reward by the cycle argument of Lemma~\ref{pivot}. Neutrality gives $p_j-p_i\ge0$, hence $h_j\ge h_i\ge w_{ij}$. This persists until any proposed second entry, contradicting \eqref{global} at that time.
+\end{proof}
+
+Only neutral arcs with a lower bound can enter. There are $N-1-k$ of them, so the path reaches the target within $N-1-k$ pivots. This count allows an initially open target arc to leave the tree and return once.
+
+
+\paragraph{Implementation.}
+Compute the target prices and the directed subtree sizes once. At each pivot traverse $T$ from the root to evaluate all $G_i$, scan $A\setminus T$ for the least key, update $p$, and scan the cycle for its first blocker. These operations cost $O(N)$ per pivot after the initial scan of the network. Each step changes only arcs on the cycle. The choice of exponentially separated weights never requires a loop of unit potential increases.
+
+\section{From a pivot count to an approximation}\label{approx}
+The three ingredients are an entry lower bound, an upper bound on the number of distinct facets and a reason the algorithm charges only those facets. They play different roles. In particular, a small bound on the number of steps relative to the input dimensions alone would give no approximation for endpoints that are close.
+
+\begin{lemma}[Counting entries]\label{entry}
+On a nondegenerate table let $X=\supp(x)$ and $A=\supp(v)$. Then $D=|A\setminus X|$ and every undirected edge path in the full table has at least $D$ steps.
+\end{lemma}
+\begin{proof}
+The support graph has a node for each row and each column and one edge per positive cell. The smallest common face uses exactly the cells $X\cup A$, by strict positivity of the midpoint there. Its dimension is $|X\cup A|-(r+n-1)$ by incidence rank, since it contains a spanning tree. Both supports are spanning trees, giving the first assertion. Applying the same dimension formula to adjacent vertices shows that exactly one new cell enters. Each of the $D$ missing cells must enter even on a path leaving the common face.
+\end{proof}
+
+\begin{lemma}[Dimension bound]\label{degree}
+For any network face $F$ of dimension $D$ with vertices, $f(F)-D\le5D$.
+\end{lemma}
+\begin{proof}
+Fix the coordinates fixed at bounds. Use changes from a relative interior point. Peel leaves with zero change. On a chain with internal degree two the changes are one common scalar up to signs. Its bounds intersect in an interval, possibly unbounded. Replace each maximal such chain by one edge. This is an affine isomorphism, and an isolated cycle contributes at most two facets in dimension one. In any remaining nontrivial connected component write $a,b$ for the edge and node counts, counting a loop twice in degrees. Its dimension is $d'=a-b+1$ by incidence rank and relative strict feasibility. Since $2a\ge3b$, we have $a\le3d'-3$. There are at most $2a$ facets. Sum over the product of the components. Zero-dimensional factors contribute nothing.
+\end{proof}
+
+\begin{proposition}\label{strict}
+For a nondegenerate transportation table the rule of Sections~\ref{std} and~\ref{barrier} run directly on the support union takes at most $f(F)-D$ steps. If $v$ uniquely maximizes $c$, every step strictly increases $c$, even if other edges of the table are flat.
+\end{proposition}
+\begin{proof}
+Orient the support union from rows to columns. Every vertex of this face is a vertex of the complete table and has a spanning tree of positive cells. Run the rule without changing any balance or bound. For a unique maximizer take $c$ itself, even if other edges are flat. Each nontree coordinate at $v$ admits a small positive increase with tree compensation. Uniqueness forces its reduced reward to be strictly negative. Hence $\delta>0$ whenever work remains, and Lemma~\ref{pivot} gives strict improvement in the original reward. If the optimum is tied, use a secondary objective exposing $v$ as in Section~\ref{std}, and retain nondecrease of the primary objective.
+
+At any vertex of $F$, the $D$ missing cells in the union are independent local coordinates. Assigning them small nonnegative values determines the tree flows uniquely and keeps those flows positive. Each zero cell therefore defines a facet. Distinct cells ever zero define distinct facets, since if their facets agreed they would vanish together at a vertex and contradict local independence. Every facet arises this way. Thus $D$ facets are represented by cells outside $A$, and the other $f(F)-D$ by cells of $A$ which can vanish. Only the latter cells can enter under the rule, each at most once by Lemma~\ref{once}.
+\end{proof}
+
+For the path just constructed, each of the $D$ initially missing target cells enters once. Every other entry restores a common cell. Thus
+\[
+  0\le E(\mathcal P)\le f(F)-2D\le 4D .
+\]
+Combining Lemmas~\ref{entry} and~\ref{degree} with Proposition~\ref{strict} gives $L(\mathcal P)\le 5D\le 5d_0$. With a unique optimum the same strictly improving path competes even with the shortest unrestricted path. With ties the path is nondecreasing. For a purely undirected problem, expose $v$ by penalizing mass outside $A$. If $x=v$, return the empty path.
+
+\paragraph{Bit complexity.}
+Target prices and uniqueness can be checked by a tree traversal. For a tree-supported target, nonpositive reduced rewards on all missing cells characterize optimality and strict negativity characterizes uniqueness. For rational data, clear flow and reward denominators separately and scale the rewards and thresholds by a further $2^{r+n}$. The potential bound in Proposition~\ref{prop:bits} applies directly with $r+n$ nodes, without lifting. Each basic flow is a signed sum of margins across a tree cut. Thus the direct algorithm runs in polynomial bit time.
+
+\paragraph{The domain of the complexity claim.}
+We use an explicit table encoding, so that listing a vertex takes polynomial space in the input. Nondegeneracy is a promise for arbitrary margins. To obtain ordinary APX membership without this promise, take the whole family of coprime uniform tables $B_{r,n}$, $r,n\ge2$. Membership is checked by the margins and a greatest common divisor. Any support component using $a$ rows and $b$ columns has $an=br$ and hence is the entire graph. A vertex has acyclic support by the alternating-cycle perturbation, so it is a tree. Vertex validity, the prescribed optimizer conditions and adjacency are polynomially checkable. This includes the family and fixed data specified in Theorem~\ref{classification}.
+
+For NPO use paths of length at most $5D$ as feasible solutions. This restriction preserves the optimum for each rule, since the algorithm above constructs such a path. Any longer path can be replaced by that output without increasing cost. A certificate lists the support trees in order. Cut sums recover their entries in polynomial bit time. Check the endpoints, margins, tree exchanges and required reward comparisons, and count the edges. This proves APX membership on the coprime family and on the fixed-data family with arbitrary valid starts, without testing nondegeneracy for general margins.
+
+\section{One polytope per size}\label{construction}
+We now ask whether the excess can be minimized efficiently. In the instances of Theorem~\ref{exact}, a restoration at one row can serve many swaps. The difficulty is to decide which rows should supply these restorations.
+
+Set $n=4r-1$. The support graph of a table has one node for each row and column, and an edge for every positive cell. A point is a vertex precisely when its support is a forest. Alternating on a cycle permits a perturbation in both directions, whereas a forest supports at most one table with the given margins by leaf elimination. Since $\gcd(r,n)=1$, any component with $a$ rows and $b$ columns satisfies $an=br$ and must be the entire graph. Hence every vertex support is a spanning tree. Introducing a zero cell creates a unique cycle. An alternating move along it to the first zero deletes exactly one cell by connectivity. Conversely a pair of adjacent vertices has support union of cycle rank one, by the incidence rank formula at the midpoint. Thus each step opens exactly one cell and closes exactly one.
+
+The all-ones table is strictly feasible. Eliminating the last row and column gives $(r-1)(n-1)$ free variables and $rn$ inequalities, with coefficients in $\{0,1,-1\}$ and integral constants of magnitude at most $rn$. Every cell defines a distinct facet. Starting with all ones, set it to zero, add $1/(n-1)$ to the other entries in its row and $1/(r-1)$ to the other entries in its column, and subtract $1/((r-1)(n-1))$ elsewhere. Only the chosen entry vanishes. At a vertex exactly $(r-1)(n-1)$ cells vanish, proving simplicity.
+
+\paragraph{The two tables.}
+Use rows $0,1,\ldots,r-1$, with the nonzero labels indexing $V(G)$. The reference table $x$ has $r-1$ shared columns $h_i$ with one unit in row zero and $r-1$ units in row $i$. In addition every row, including zero, has three private columns containing $r$ units in that row. Each row receives $r-1+3r=n$ in total. Its support is the subdivided star with private leaves.
+
+Assign the incident edges at each graph vertex to distinct private columns of its row, in increasing neighbor order. For $ij\in E(G)$ interchange the two assigned columns. Write $e_{ij}$ for the column moving from $i$ to $j$, and $e_{ji}$ for the reverse column. This defines a vertex $v=\pi x$ by a column involution $\pi$. The reward is the sum on $\supp(v)$. It cannot exceed total mass, and equality forces the support to lie in a tree, uniquely determining $v$. The union of the two supports adds $2m$ cells to a spanning tree. The midpoint is positive on this union, so the smallest common face has dimension $2m$.
+
+For convenience we prove the distance formula with $x$ fixed. Applying $\pi$ to the whole instance takes $v$ back to $x$ and the reward to the indicator of $\supp(x)$. This proves the fixed-destination formulation with a fixed reward, by a graph isomorphism preserving objective values on corresponding points.
+% RC2-BEGIN rcgraph
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[rctitle] at (1.45,2.02) {(a) Cover $C=\{2\}$};
+\node[rcpoint] (left) at (.05,.9) {1};
+\node[rcpoint,fill=Ink,text=white] (middle) at (1.45,.9) {2};
+\node[rcpoint] (right) at (2.85,.9) {3};
+\draw[Flow,line width=1pt] (left)--(middle)--(right);
+\node[rclabel] at (1.45,-.39) {One group, two edges};
+\draw[Rule] (3.65,-.55)--(3.65,2.17);
+\node[rctitle] at (6.18,2.02) {(b) Shared columns};
+\node[rctitle] at (11.57,2.02) {(c) Private columns};
+\foreach \x/\h in {5.38/1,6.34/2,7.3/3}{
+ \node at (\x,1.47) {$h_{\h}$};
+ \node[text=Flow] at (\x,1.04) {1};}
+\foreach \yy/\row in {1.04/0,.61/1,.18/2,-.25/3}
+ \node[font=\sffamily\footnotesize,text=Note,anchor=east] at (4.93,\yy) {Row \row};
+\foreach \x/\yy in {5.38/.61,6.34/.18,7.3/-.25}{
+ \fill[PaperBlue] (\x-.41,\yy-.19) rectangle (\x+.41,\yy+.19);
+ \node[text=Ink] at (\x,\yy) {3};}
+\draw[Rule] (4.97,1.255)--(7.71,1.255);
+\draw[Rule] (8.31,-.55)--(8.31,2.17);
+\foreach \x/\e/\a/\b in {10.04/21/2/1,11.06/12/1/2,12.35/23/2/3,13.37/32/3/2}{
+ \node at (\x,1.47) {$e_{\e}$};
+ \node[rcpoint,minimum size=14pt] (top\e) at (\x,.94) {\a};
+ \node[rcpoint,minimum size=14pt] (bot\e) at (\x,-.21) {\b};}
+\foreach \a/\b in {21/12,23/32}{
+ \draw[rcflow] (top\a)--(bot\b);
+ \draw[rcflow,draw=Stop,dashed] (top\b)--(bot\a);}
+\node[rclabel,anchor=east] at (9.57,.94) {$x$};
+\node[rclabel,anchor=east] at (9.57,-.21) {$v$};
+\end{tikzpicture}
+\caption{Encoding the path $1$--$2$--$3$ in $B_{4,15}$. The shared columns have the same endpoint entries, with zeros omitted. Each circle in (c) names the row holding a private column's four units. Crossed arrows trace the swaps. The other eight private columns stay fixed.}
+\label{rc:encoding}
+\end{figure}
+% RC2-END
+
+\section{Charging detours and realizing covers}
+\begin{lemma}\label{decode}
+For an arbitrary path let $J$ consist of the indices $i$ for which one of the two initially positive cells of $h_i$ vanishes at some vertex. Put $a=|E(G-J)|$. Then
+\[
+                        L\ge 2m+|J|+2a .
+\]
+\end{lemma}
+\begin{proof}
+Charge the first entry of each of the $2m$ new target cells. For each $i\in J$, charge the restoration of one lost cell of $h_i$. These are distinct entries.
+
+Suppose $ij$ has neither endpoint in $J$. The four cells on the star path $i,h_i,0,h_j,j$ remain positive at all vertices. If $e_{ij}$ never uses a row other than $i,j$, it cannot be split at a vertex, since that would close a cycle with this path. It must therefore change rows by its entire width $r$ in one step. The unique cycle created by the new cell goes through that star path. Every cell on the path changes by magnitude $r$, impossible since both shares of each width-$r$ column are strictly positive before and after. Thus $e_{ij}$ needs at least one entry outside its two rows. The reverse column separately needs one as well. All these entries are distinct from one another and from the earlier charges.
+\end{proof}
+
+Subtracting $D=2m$ from Lemma~\ref{decode} gives $E(\mathcal P)\ge |J|+2a$. Adjoin to $J$ an endpoint of every uncovered edge. This yields a cover of size at most $|J|+a\le E(\mathcal P)-a$. Consequently $L\ge 2m+\tau(G)+a$. Equality at $2m+\tau(G)$ forces $a=0$ and $J$ to be a minimum cover. All entries are then accounted for by the first entries of the missing target cells and the required restorations. No step can use a cell outside $F(x,v)$, even in an unused private column.
+
+\begin{lemma}\label{encode}
+Assign each edge to one endpoint in a given cover. If $k'$ groups are nonempty, there is a strictly improving path of length $2m+k'$.
+\end{lemma}
+\begin{proof}
+Handle each nonempty group separately. For a group at $i$ with neighbors $j_1,\ldots,j_s$, let $a_t$ be the amount transferred from $i$ to $j_t$ in $e_{ij_t}$ and $b_t$ the reverse transfer in $e_{j_t i}$. They start at zero and end at $r$. All changes are increases.
+% RC2-BEGIN rca2head
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
+\refstepcounter{rcalgorithm}\label{rc:cover}\setcounter{rcstep}{0}
+\small\parindent=0pt
+{\color{Ink}\hrule height .8pt}\vspace{5pt}
+{\sffamily\bfseries\color{Ink}Algorithm \thercalgorithm\quad From a vertex cover to an improving path}\par\vspace{4pt}
+{\color{Rule}\hrule height .35pt}\vspace{3pt}
+\rcstep{Start at $x$. Assign each edge to one endpoint in the cover. Skip empty groups.}
+\rcstep{For each group at $i$, run the schedule below once, from Start to End.}
+\rcstep[1]{For each $t$, take its pair step and, if $t<s$, its handoff. At every step, balance via the shared columns and record the vertex.}
+% RC2-END
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+When & Coordinates increased & Amount per coordinate\\
+\midrule
+Start & $a_1$ & $1$\\
+For $t=1,\ldots,s$ & $a_t,b_t$ & $r-1$\\
+Immediately after, if $t<s$ & $b_t,a_{t+1}$ & $1$\\
+End & $b_s$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+% RC2-BEGIN rca2foot
+\rcstep{For the fixed-destination version apply $\pi$ to every recorded table, including the start.}
+\par\vspace{5pt}{\color{Ink}\hrule height .6pt}
+\end{minipage}\par\smallskip
+% RC2-END
+At every intermediate stop within a nonempty group exactly one pair has net transfer one from $i$ to $j_t$. Balance by changing the center share of $h_i$ from one to zero and that of $h_{j_t}$ from one to two. All other star shares are unchanged, with $r-2>0$ left at $j_t$.
+
+Each intermediate support is a tree. One partially filled column reconnects the two components left by deleting the center cell of $h_i$. Successive supports exchange exactly one cell, including when the partially filled column passes to the next pair. Thus these feasible steps are whole edges. The reward increases by the sum of transfer increments because the two shares of each star column are both rewarded. The last step restores the star, so the next group can start independently. There are $2s+1$ steps.
+\end{proof}
+Taking a minimum cover proves Theorem~\ref{exact}. Conversely every minimum cover occurs as the set $J$ of some shortest path, since no group of a minimum cover can be empty. For the triangle, $r=4$, $n=15$ and $D=6$. Assign two edges to one vertex and the last edge to another. The two groups take five and three steps, giving distance eight. Equality of distances does not require that every shortest path improve strictly.
+% RC2-BEGIN rcladder
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[PaperBlue] (6.71,-.36) rectangle (8.57,2.71);
+\foreach \n/\name in {0/Start,1/Open,2/Pair 1,3/Pass,4/Pair 2,5/Close}{
+ \node[rctitle] at (1.64+2*\n,2.39) {\name};}
+\foreach \y/\name in {1.83/a_1,1.36/b_1,.78/a_2,.31/b_2}
+ \node[anchor=east] at (.38,\y) {$\name$};
+\foreach \n/\a/\b/\c/\d in {0/0/0/0/0,1/1/0/0/0,2/4/3/0/0,3/4/4/1/0,4/4/4/4/3,5/4/4/4/4}{
+ \begin{scope}[xshift={2*\n cm}]
+ \foreach \y/\z/\ink in {1.83/\a/Flow,1.36/\b/Stop,.78/\c/Flow,.31/\d/Stop}{
+  \foreach \j in {1,2,3,4}{
+   \ifnum\j>\z\relax
+   \draw[draw=Rule,fill=white,line width=.45pt] (.84+.293*\j-.293,\y-.117) rectangle ++(.235,.234);
+   \else
+   \fill[\ink] (.84+.293*\j-.293,\y-.117) rectangle ++(.235,.234);
+   \fi}
+  \node at (2.24,\y) {$\z$};}
+ \node[text=Note] at (1.64,-.10) {$\n$};
+ \end{scope}}
+\node[anchor=east,rclabel] at (.38,-.10) {Step};
+\draw[Rule] (.68,1.07)--(12.56,1.07);
+\end{tikzpicture}
+\caption{Five edges for the group at row $2$ in Figure~\ref{rc:encoding}. Each filled square is one unit transferred. At step 3, $b_1$ and $a_2$ increase together. The center cell of $h_2$ stays zero from step 1 through step 4 and returns only at the last step.}
+\label{rc:handoff}
+\end{figure}
+% RC2-END
+
+\section{The approximation lower bound}\label{complexity}
+We approximate the entire path length. For example, the one-edge path between adjacent vertices of a nondegenerate table has $D=L=1$ and zero excess. In this reduction the compulsory $2m$ steps are small enough relative to the cover cost to preserve a multiplicative gap.
+
+Minimum Vertex Cover on simple graphs of maximum degree at most three is APX-complete \cite[Theorem 3.1]{ak}. Since $m\le3\tau(G)$, the shortest length is at most $7\tau(G)$. For the fixed-destination version, apply the inverse column permutation to the supplied path before decoding. From any feasible path of length $L$ under any rule, Lemma~\ref{decode} constructs a cover $C$ with
+\[
+                 |C|-\tau(G)\le L-(2m+\tau(G)).
+\]
+These are the inequalities of an L-reduction with constants $(7,1)$. In particular a $(1+\varepsilon/7)$-approximate path yields a cover of size at most $\tau(G)+(\varepsilon/7)(2m+\tau(G))\le(1+\varepsilon)\tau(G)$. An edgeless graph gives the empty path. The polynomial maps prove APX-hardness under PTAS reductions. Together with membership from Section~\ref{approx}, this proves Theorem~\ref{classification}.
+
+\paragraph{Decision complexity.}
+For completeness, reduce ordinary Vertex Cover to its subcubic version. Delete isolated vertices. Replace each vertex of degree $d$ by a path on $2d-1$ vertices, attaching its incident edges to distinct odd positions. The unique minimum cover of the path consists of its $d-1$ even positions, since the only independent set of size $d$ consists of the odd positions. Any larger local cover can be replaced by all $d$ odd positions without losing coverage of external edges. Thus the minimum cover size goes up by exactly $\sum_v(\deg(v)-1)$ over the nonisolated vertices. The resulting graph has maximum degree three. Given the resulting cover budget $k$, use the threshold $2m+k$ in Theorem~\ref{exact}. Trivial budgets can be decided in advance. All numbers have polynomial magnitude and a path of at most $5D$ steps suffices as a certificate on yes instances. Thus all three decision problems are strongly NP-complete on the encoded family.
+
+\paragraph{Two scopes of approximation.}
+The hardness uses only starts obtained by column swaps. In the fixed-target formulation, read the rows occupied at the start by the three private columns assigned to each leaf at the target. Rows other than the leaf itself give its neighbors. The prescribed slot order can then be checked by re-encoding. On those encoded starts, a maximal matching gives a cover of size at most $2\tau(G)$ by taking its endpoints. For $m>0$ this gives a ratio of at most $(2m+2\tau(G))/(2m+\tau(G))\le4/3$. The factor five in Theorem~\ref{classification} covers every starting vertex of the same polytope. Only hardness is asserted for unrestricted simple polytopes. In particular, we do not assume polynomial diameter for that class.
+
+\section{Building both endpoint trees}\label{build}
+We return to Theorem~\ref{thm}. When a vertex is degenerate, several arcs can reach a bound together. We will choose two trees, lift both endpoints using a common perturbation, and count entries before projecting the path. The key issue is to keep the count in terms of the original facets.
+
+Return the empty path if $x=v$. In the given network substitute any arc fixed at a common bound. A remaining two-sided arc from $i$ to $j$ with bounds $\ell<u$ can be replaced by two nonnegative arcs to a new sink from $i$ and $j$, carrying $y_e-\ell$ and $u-y_e$, with total inflow $u-\ell$. Adjust node balances and the linear objective by substitution. Reverse and translate single upper bounds, translate lower bounds to zero and retain free arcs. This gives an affine copy of the smallest common face $F$: in a system of equalities and inequalities this face is obtained by imposing all inequalities tight at both endpoints. In particular the midpoint is strict on every remaining bound. We reuse $x,v$ for the transformed vertices.
+
+Separate connected components, omitting isolated nodes. A free loop is incompatible with a vertex, and singly bounded loops were fixed at both endpoints. Work in one component with $n$ nodes and $m$ arcs and incidence convention outflow minus inflow. The open arcs of either vertex form a forest, and their union contains every arc. Hence $m\le 2(n-1)$. Write $d_{\mathrm{comp}}=m-n+1$ and $f_0$ for the component dimension and relative facet count. Arc indices distinguish parallel arcs.
+
+\paragraph{Pruning just the bounds tight at the target.}
+The residual graph at $v$ includes every arc in its given direction and each open arc also in reverse. For every still constrained $e=i\to j$ with $v_e=0$, test whether $j$ is reachable from $i$ after omitting $e$ from the current residual graph. If not, make $e$ free and update that graph. Perform the tests sequentially.
+
+\begin{lemma}\label{pruned}
+These deletions preserve the feasible set. Each retained bound tight at $v$ is indispensable.
+\end{lemma}
+\begin{proof}
+A simple alternative path together with decreasing $e$ gives a small feasible change violating only that bound. This witness remains valid after other deletions. Conversely a point violating just this bound gives, upon subtracting $v$, a circulation oriented in residual directions except for the reverse of $e$. A cycle through that reverse gives the required path. This proves both claims.
+\end{proof}
+
+\paragraph{A target basis with feasible prices.}
+Let $O_v$ consist of all free arcs in the pruned system, including the newly freed arcs at zero, together with the remaining constrained arcs carrying positive flow at $v$. By Lemma~\ref{pruned} the feasible set is unchanged. Thus $v$ remains an optimal vertex. An undirected cycle in $O_v$ would allow a small circulation of either sign at $v$, contradicting extremality. Hence $O_v$ is a forest.
+
+Use reward $c_e$ in the physical direction and $-c_e$ in reverse. A positive-reward residual cycle would permit a small improving circulation in the pruned system and hence in the original one. In particular, a simple cycle using a newly freed arc in reverse without canceling it would make that coordinate negative while satisfying every retained bound, contrary to Lemma~\ref{pruned}. The only cancellation on the same physical arc is a traversal in both directions, of total reward zero.
+
+The residual graph is strongly connected. Open arcs are bidirectional, and each remaining closed arc lies on a directed cycle of the signed circulation $x-v$ since $x$ is strictly positive on it. Compute maximum walk rewards $\pi$ from any one node in this component by $n-1$ relaxation passes. Thus $c_e+\pi_i-\pi_j\le0$ on physical arcs $e=i\to j$, with equality on open arcs by reversibility. Each node has a tight path from the source, as a maximum-reward path has zero total slack. Extend the entire forest $O_v$ to a spanning tree $A$ using tight arcs.
+
+\paragraph{One perturbation for both trees.}
+Assign distinct powers of two $W_e$ to the remaining constrained arcs, starting at $1$, with the following priorities in decreasing order of weight:
+\begin{enumerate}
+\item arcs with $v_e>0$, in decreasing order of $x_e+v_e$,
+\item arcs in $A$ with $v_e=0$,
+\item all other constrained arcs.
+\end{enumerate}
+Break ties arbitrarily. Assign $W_e=0$ on free arcs. Replace lower bounds by $-\tau W_e$ for sufficiently small $\tau>0$. Complete the open forest at $x$ to a tree $T$ by scanning in decreasing order of weight and accepting every edge that joins distinct components.
+
+\begin{lemma}\label{lift}
+Placing the nontree arcs at their new bounds and solving the remaining balances on $T$ and on $A$ gives vertices tending respectively to $x,v$. The latter vertex is optimal for $c$. Every vertex of the perturbed component has an open spanning tree.
+\end{lemma}
+\begin{proof}
+\emph{The two endpoint trees.} Fix either tree and put the other arcs at their perturbed bounds. Its balance equations have a unique solution affine in $\tau$. At $\tau=0$ the specified endpoint solves those equations. Every originally open arc stays open for sufficiently small $\tau$.
+
+Consider a tree arc $e$ added to the original open forest. Deleting $e$ defines its fundamental cut. Every other arc crossing this cut is a nontree arc of weight strictly below $W_e$. For $A$, this follows because $e$ has second priority and every constrained arc outside $A$ has third priority. For $T$, just before accepting $e$, the forest built so far lies in $T-e$. If a heavier crossing arc had been rejected earlier, its ends would already have been connected in that forest, contradicting the cut.
+
+All other crossing weights are distinct smaller powers of two. Their sum is at most $W_e-1$. The cut balance therefore gives
+\[
+ |y_e(\tau)-y_e(0)|\le \tau\!\!\sum_{\substack{a\ne e\\a\text{ crosses the cut}}}W_a
+ <\tau W_e .
+\]
+Since $y_e(0)=0$, this arc lies strictly above its new bound. Thus both trees give vertices. The prices for $A$ remain dual feasible because only the bounds changed. Equality on the tree and the nontree arcs being at their lower bounds certify optimality of the lifted target.
+
+\emph{Every vertex has an open tree.} If its open subgraph were disconnected, some nonempty proper cut would have all crossing arcs at their bounds. No free arc could cross it. The resulting cut equation equates a fixed balance to $\tau$ times a signed sum of distinct powers of two. The sum is nonempty by connectivity, and its largest term dominates all the others. Each cut thus excludes at most one positive value of $\tau$. There are finitely many cuts, so all sufficiently small positive $\tau$ avoid them. Connectivity together with the absence of open cycles at a vertex proves the claim.
+\end{proof}
+
+\section{Counting facets without computing all of them}\label{count}
+\paragraph{A description used only in the proof.}
+Choose a set $R$ of remaining bounds giving an irredundant description, one per relative facet. The strict midpoint ensures that the balance equations describe the affine hull. Two slacks defining the same facet vanish on the same affine hyperplane there and are positive at the midpoint. They are therefore positive multiples of each other. In each such class keep the representative of smallest weight. All remaining bounds tight at $v$ are indispensable by Lemma~\ref{pruned}, hence belong to $R$.
+
+It is important to remove \emph{all} nonfacet bounds in this auxiliary description. Two coordinates could agree identically while vanishing only on a face of codimension greater than one. Neither then represents a facet. The algorithm itself does not compute $R$.
+
+\begin{lemma}\label{hide}
+Every remaining lower bound omitted from that description stays strictly slack at all perturbed vertices, for sufficiently small $\tau>0$.
+\end{lemma}
+\begin{proof}
+\emph{A limiting vertex.} Let $e=i\to j$ be a constrained arc omitted from $R$. Thus $v_e>0$. Suppose its bound is tight at perturbed vertices for a sequence of positive $\tau$ tending to zero. By Lemma~\ref{lift} and finiteness we may pass to a subsequence with a fixed tree. Its affine solution has a feasible limit $z$ with $z_e=0$.
+
+\emph{A cut identity.} Return to the original balances and impose only the bounds in $R$. In the residual graph at $z$ delete both directions of $e$. A path from $i$ to $j$ would allow us to decrease $e$ below zero while compensating on the path and respecting every bound in $R$. This contradicts the equivalence of the descriptions.
+
+Let $U$ be the nodes reachable from $i$. No physical arc other than $e$ leaves $U$, since its forward direction would be available. Every arc entering $U$ belongs to $R$ and is zero at $z$, since otherwise its reverse direction would be available. Thus $U$ has zero net balance at $z$. Summing the same balances for any flow $y$, including a perturbed flow, gives
+\[
+                 y_e=\sum_{a\in\delta^-(U)} y_a .
+\]
+\emph{The weights.} Write $J=\delta^-(U)$. Substitution of $v$ shows $J\ne\varnothing$. There are two cases.
+\begin{itemize}
+\item If $J=\{a\}$ then $y_e=y_a$ on the entire affine hull. Since $a\in R$, its bound is a true facet bound. The minimum-weight choice gives $W_a<W_e$.
+\item If $|J|\ge2$, every summand is strictly positive at the midpoint. Thus $x_a+v_a<x_e+v_e$ for each $a\in J$. When $v_a>0$, the order within the first priority class gives $W_a<W_e$. When $v_a=0$, the lower priority class gives the same conclusion.
+\end{itemize}
+Since the weights in $J$ are distinct powers of two below $W_e$, every perturbed feasible flow satisfies
+\[
+ y_e=\sum_{a\in J}y_a\ \ge\ -\tau\sum_{a\in J}W_a\ >\ -\tau W_e .
+\]
+This contradicts tightness along the subsequence. Finiteness of the bounds gives one common range of sufficiently small $\tau$.
+\end{proof}
+
+\paragraph{Counting entries.}
+Exactly $m-f_0$ coordinates are free or have omitted bounds. They belong to every open tree by Lemma~\ref{hide}. None can enter. Therefore the number of pivots in the lifted network is at most
+\[
+                   n-1-(m-f_0)=f_0-d_{\mathrm{comp}} .
+\]
+Use the reward $c$ with secondary reward $-\sum_{e\notin A}y_e$. The lifted target has all nontree coordinates at their lower bounds, so this refinement exposes it uniquely. A nonzero recession direction is nonnegative off $A$ and cannot be supported on $A$ alone. Hence the secondary gain on it is strictly negative.
+
+\begin{auxprop}[Projection of lifted paths]\label{prop:projection}
+Taking constant terms and deleting consecutive repetitions gives a path of whole edges from $x$ to $v$ in the original component. Each surviving step increases the refined reward strictly and the original reward weakly. Its length bound is inherited from the lifted path.
+\end{auxprop}
+\begin{proof}
+\emph{Fixing the sequence before taking a limit.} Fix a deterministic rule for ties. Represent flows by constant term and slope in $\tau$, and rewards by primary and secondary coordinates with secondary multiplier $\varepsilon$. Compare each pair lexicographically. For a fixed finite prefix of the symbolic computation, every numerical comparison is the sign of an affine expression in its own parameter. Only finitely many signs need to be preserved at a time. A nonzero constant decides the sign near zero. Otherwise the slope decides it, with a persistent tie if both vanish. Thus all decisions in that prefix agree with scalar decisions for sufficiently small positive parameters. Flow comparisons and reward comparisons are separate.
+
+An infinite symbolic run would contain a finite prefix longer than the uniform bound above. Realizing just that prefix with small positive parameters contradicts the bound. We may therefore fix the entire finite sequence, choose $\varepsilon$ preserving its reward comparisons and the nonzero primary cycle signs, and let $\tau$ tend to zero.
+
+\emph{Vertices and edges.} The constant term at each stop satisfies the original balances and bounds. Every arc outside its lifted tree $T$ is at its original bound, so its open arcs form a forest. It is therefore a vertex. For a step entering $e$, both limiting vertices fix every coordinate outside $T\cup\{e\}$ at the same original bound. These equalities define a face whose direction space lies in the circulation space of a tree plus one chord. Its dimension is at most one. If the vertices differ, a one-dimensional face with two distinct vertices must be the bounded edge joining them.
+
+\emph{Orientation.} The step is a nonnegative multiple of a fixed signed cycle. Its constant term vanishes exactly when the two vertices coincide. Otherwise that multiple has positive limit, so the signed cycle retains its strict gain in the refined order. Its primary gain is nonnegative. Removing collapsed steps preserves the endpoints from Lemma~\ref{lift} and cannot increase length.
+\end{proof}
+% RC2-BEGIN rclimit
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[anchor=west,rctitle] at (0,1.73) {Lifted path};
+\node[anchor=west,rclabel] at (0,1.24) {$\tau>0$};
+\node[anchor=west,rctitle] at (0,0) {Limit path};
+\node[anchor=west,rclabel] at (0,-.49) {$\tau\to 0^+$};
+\foreach \a/\b in {3/3,6.4/8,9.6/8,13/13}
+ \draw[->,>=stealth,densely dotted,Note,line width=.8pt] (\a,1.57)--(\b,.16);
+\foreach \a/\b/\ink in {3/6.4/Flow,6.4/9.6/Stop,9.6/13/Flow}
+ \draw[rcflow,draw=\ink] (\a+.09,1.73)--(\b-.09,1.73);
+\foreach \x/\name in {3/{\widetilde x},6.4/{\widetilde y_1},9.6/{\widetilde y_2},13/{\widetilde v}}{
+ \fill[Ink] (\x,1.73) circle (2.7pt);
+ \node[above] at (\x,1.84) {$\name$};}
+\draw[rcflow] (3.09,0)--(7.91,0);
+\draw[rcflow] (8.09,0)--(12.91,0);
+\foreach \x/\name in {3/x,8/{y_1=y_2},13/v}{
+ \fill[Ink] (\x,0) circle (2.7pt);
+ \node[below] at (\x,-.08) {$\name$};}
+\node[font=\sffamily\footnotesize,text=Stop] at (8,2.11) {Collapses};
+\end{tikzpicture}
+\caption{Taking constant terms, schematically. Dotted arrows identify limiting vertices. A lifted step of vanishing length disappears. Each remaining step is a whole edge and may be flat for the original reward.}
+\label{rc:limit}
+\end{figure}
+% RC2-END
+
+Apply Proposition~\ref{prop:projection} in each component. Dimensions and facet counts add over components. If $F$ has codimension $q$, at least $q$ ambient facets contain it and its facets come from ambient facets not containing it. Thus $f(F)-\dim F\le f(P)-\dim P$, which together with Lemma~\ref{degree} proves the length bounds of Theorem~\ref{thm}.
+
+\paragraph{Cost.}
+After a linear input scan, each component has $m=O(n)$ arcs. Pruning, price relaxation, weight ordering and tree completion take $O(n^2)$ operations. Tree traversals give the balances and side sizes. Each pivot takes $O(n)$ operations including sparse output. Summing over components gives the one-sided bound in Theorem~\ref{thm} without facet enumeration.
+
+\begin{auxprop}[Bit complexity for rational networks]\label{prop:bits}
+Given explicitly encoded rational data and both endpoints, the construction in Theorem~\ref{thm} runs in polynomial bit time, including the symbolic lifting and sparse output.
+\end{auxprop}
+\begin{proof}
+Positive scaling of a pair by a common factor preserves lexicographic order. Clear the flow and reward denominators separately by products of their input denominators. These products have bit lengths bounded by the total input length. We never have to represent numerical values of $\tau$ or $\varepsilon$.
+
+\emph{Flows.} Each $W_e$ uses at most $m\le2(n-1)$ bits. At every lifted vertex, summing balances across a fundamental cut expresses each basic flow as a signed sum of balances and nonbasic bounds. This holds separately for the constant term and slope. A step length is a blocking slack, so the intermediate flow calculations also have polynomial bit length.
+
+\emph{Rewards and potentials.} Maximum walk rewards can be attained on simple paths. The target prices, initial tree potentials and sums $G_i$ each use paths of at most $n-1$ arcs. Here $n$ counts the nodes of the component after splitting, so $N=n$ in Section~\ref{barrier}. After clearing reward denominators, scale both reward coordinates by a further $2^n$ so every threshold is integral. Choose an integer $B\ge1$ bounding the absolute values of the scaled components of the initial potentials, ordinary gains $g_e$ and thresholds. The path sums and dyadic threshold formula give such a $B$ of polynomial bit length.
+
+Let $K_t$ be the maximum absolute value of any component of any potential after $t$ pivots. The height $h_j$ selects one whole pair, either zero or $p_j$. Each component of $G_i+h_j+w_{ij}$ thus has magnitude at most $K_t+nB$. The minimum selects one such key. Subtracting $G_u$ and comparing with the old potential yields
+\[
+ K_{t+1}\le K_t+2nB,\qquad
+ K_t\le K_0+2tnB\le \bigl(1+2n(n-1)\bigr)B .
+\]
+Here $K_0\le B$ and there are at most $n-1$ pivots. The componentwise estimate follows from the update formula even when the secondary coordinate decreases in a lexicographically increasing update.
+
+For arbitrary bounds, Section~\ref{core} uses a midpoint, signed sums and interval intersections before the same calculation. One additional factor of two clears the midpoint denominators. Expanding a chain copies changes with their stored signs. Thus all numbers have polynomial bit length. The operation counts above and in Section~\ref{core} give the claimed bit-time bound.
+\end{proof}
+
+\paragraph{Dimension plus a linear term.}
+In the original network, restrict to the smallest common face of dimension $D$ and substitute all coordinates fixed on it. Suppose the remaining graph has $a$ arcs, $q$ nodes and $c$ components. The midpoint is strict on all remaining bounds, so $D=a-q+c$. There are at most $2a$ facets. Theorem~\ref{thm} therefore gives $L\le D+2(q-c)$, irrespective of the number of parallel arcs.
+
+\paragraph{Transportation tables.}
+The bipartite network has at most $r+n$ nodes and only nonnegative variables, giving $r+n-1$ directly. In the common face, delete singleton columns and their fixed contributions and remove isolated rows. Let $p,q,c$ now denote row count, column count and number of connected components. The allowed edges are the support union, with a strictly feasible midpoint. There are at least $2q$ edges. Thus $D\ge q-p+c$ and $L\le p+q-c\le D+2(p-c)$ when the remaining graph is nonempty. An empty graph needs no moves. Transpose for the other bound. This proves Corollary~\ref{tr}.
+
+\section{Sparse output for arbitrary bounds}\label{core}
+To retain the dependence on $D$, compress as in Lemma~\ref{degree} before splitting doubly bounded arcs. Measure changes from the strict midpoint $(x+v)/2$. After common-bound substitution, peeling and separate treatment of cycle components, compress each maximal chain of degree-two internal nodes, allowing its ends to agree. The changes on the chain equal one variable with signs determined by traversal. Intersect the induced intervals, add the signed rewards and retain the list of original indices and signs. This is an affine isomorphism. A compressed loop gives an independent interval. A ray factor has only one vertex, so both endpoints would share its finite bound, already removed by common-bound substitution. A line factor would preclude vertices.
+
+Strict feasibility of the midpoint on all remaining finite bounds gives component dimension $d'=m'-n'+1$ for the compressed graph, counting loops before their separate treatment. Minimum degree three implies $n'\le2d'-2$ and $m'\le3d'-3$. Thus there are at most $2m'$ facets and at most $n'+m'$ nodes after splitting. In particular $f'-d'\le5d'-6$ on each such component. Interval components contribute at most one step per dimension. Components are independent and a maximizing endpoint maximizes each component reward.
+
+Peeling and forming all chains take linear work by adjacency lists. The total reduced graph size is $O(D)$, so the one-sided algorithm gives $O(D^2)$ work after compression. Read the constant term of the change on one arc of each split pair. Discard zero changes before traversing any stored lists. Expand the remaining chains by their stored lists, at total extra cost $O(Z)$. Each original move is an edge by affine equivalence and the face property. The total dimension and facet count are additive.
+
+\paragraph{Boundary of the approximation argument.}
+A path on a degenerate table can open several new positive cells at once. For example, in the $6$ by $6$ doubly stochastic polytope take the identity permutation and $\sigma=(12)(34)(56)$. The support union consists of three disjoint four-cycles, so $D=3$. Yet the intermediate permutation $\pi=(135)$ gives a path of length two. Indeed $\pi$ and $\pi^{-1}\sigma=(1\,2\,5\,6\,3\,4)$ each have only one nontrivial cycle, so both successive support unions have cycle rank one. This path is even nondecreasing for the indicator of the support of $\sigma$, with scores $0,0,6$. Also, a pivot improving a secondary reward can give a nonzero move with zero primary gain after projection. Thus the perturbation used to prove Theorem~\ref{thm} cannot simply replace the direct argument in Proposition~\ref{strict}.
+
+\section{What remains open}
+Does every transportation table admit a nondecreasing path of length at most $D+r-1$ to any specified optimal vertex? The facet bound alone does not give this estimate. Appendix~\ref{blocks} reduces the question to a single block. Appendices~\ref{model}--\ref{widthapp} give sufficient conditions and tight examples.
+
+What factor is achievable from arbitrary starts on $B_{r,4r-1}$? The reduction excludes a PTAS unless $\mathrm P=\mathrm{NP}$, leaving a gap to the factor five in Theorem~\ref{classification}. The $4/3$ guarantee in Section~\ref{complexity} uses the special form of the encoded starts.
+
+% RC2-BEGIN layout
+\clearpage
+% RC2-END
+\appendix
+\section{Which transportation blocks can violate the sharper bound?}\label{blocks}
+We ask whether $D+r-1$ steps always suffice. A direct consequence of the local Hirsch bound restricts a possible obstruction. In the bipartite support union take the maximal biconnected blocks containing a cycle. For each such block $B$ let $p_B,q_B,m_B$ count its rows, columns and edges. Give its rows and columns the margins they receive inside $B$ at $x$. Write $f_B$ for the number of distinct facets of this support polytope and set
+\[
+ d_B=m_B-p_B-q_B+1,\quad
+ t_B=\sum_{j\text{ column in }B}(\deg_B j-2),\quad b_B=m_B-f_B.
+\]
+Both $t_B$ and $b_B$ are nonnegative.
+
+\begin{corollary}\label{blocksbound}
+The prescribed monotone path can be taken to have length at most
+\[
+ D+\sum_B\bigl[2(p_B-1)-t_B-b_B\bigr].
+\]
+In particular it suffices that $\sum_B(t_B+b_B)\ge 2\sum_B(p_B-1)-(r-1)$. A counterexample to $D+r-1$ would yield a single biconnected support instance violating $d_B+p_B-1$ with $t_B+b_B\le p_B-2$.
+\end{corollary}
+\begin{proof}
+Orient every cell from row to column. The difference of any feasible point in $F$ and $x$ is a signed circulation. Reorient negative entries and peel directed cycles. Each simple cycle lies in one block, so even at an articulation vertex the balance in each block stays fixed. Bridge flows are constant. Conversely any choices feasible in the individual blocks combine to a feasible point in $F$. This gives a Cartesian product, with $D=\sum_B d_B$ by strict feasibility of the midpoint. Each endpoint restricts to a vertex in each factor, and optimality of $v$ holds factor by factor. An edge in one factor with all other vertices fixed is an edge of $F$, hence of the original table.
+
+Apply Theorem~\ref{thm} to each factor and concatenate. The identity
+$f_B-d_B=d_B+2(p_B-1)-t_B-b_B$ follows from $t_B=m_B-2q_B$. Finally $\sum_B(p_B-1)\le r-1$, since one may traverse the block forest with each new block sharing at most one vertex with its predecessors. If every factor admitted its sharper bound, concatenation would prove the desired global one. A violating factor must therefore have $f_B-d_B>d_B+p_B-1$, as claimed.
+\end{proof}
+For example, the condition already follows from $t_B\ge p_B-1$ in every block, which can be checked without facet enumeration. When every column of a block has degree two and all its bounds give distinct facets, the entire gap of $p_B-1$ remains. No assertion of sharpness of the block estimate is needed.
+
+\section{From the star to a general row tree}\label{model}
+The star construction in Section~\ref{construction} used two structural facts. A tree of split columns determines the compensation for all other transfers. A change of the column currently carrying that compensation can avoid a repeated loss of the same tree cell. We now give conditions under which each mixed tree cut costs at most one extra step.
+
+The undirected Hirsch bound for bounded network flows is due to Borgwardt, De Loera and Finhold \cite{bdf}. Their tree insertion and shading arguments are an important precedent. The two-row monotone bound and examples requiring the loss of shared entries appear in \cite{bdfm,bdl}. With two rows, deleting fixed columns already yields the corresponding $D+1$ estimate in the shared-tree case. Our focus here is on interactions between distinct cuts. The rooting and pivot steps use the premultiplier idea of Orlin \cite{orlin}. The local priority and width tests below control how often a tree column can block.
+
+\paragraph{Conventions.}
+The orientation below uses the row whose allocation is increasing as the tail. Thus a physical transfer $e_{ij}$ in the reduction is drawn as $j\to i$ in the flow notation.
+Let $x,v$ be vertices of a transportation polytope on $r\ge2$ rows, and let $v$ maximize the given linear objective, possibly with ties. Work on the face $F$ obtained by keeping only cells positive at one or both endpoints. This is their smallest common face, since the midpoint is positive in all those cells. Remove columns forced to a single row, adjusting row totals. Assume the remaining columns are as follows.
+\begin{itemize}
+\item The $r-1$ tree columns are each split positively at both endpoints between the same two rows. The corresponding pairs form a tree $H$.
+\item Each other column $e$ moves its entire mass $U_e>0$ from one row at $x$ to a different row at $v$. Draw an ordinary arc $i\to j$ from its \emph{target} row to its \emph{initial} row. Keep parallel copies.
+\end{itemize}
+Write $E$ for the ordinary arcs. Orient each tree edge arbitrarily. On each oriented column record the amount assigned to its tail, so its head receives the complement. Subtracting the widths of the incoming columns from each row sum gives the prescribed outflow minus inflow. Write $t$ for ordinary amounts, and $y$ for tree amounts. At $x$ we have $t=0$ and at $v$ we have $t=U$. The tree equations determine $y$ affinely from $t$. Since the midpoint is strictly feasible, $D=\dim F=|E|$. The objective on $F$ is a constant plus $\sum_e g_et_e$, with $g_e\ge0$ since at $v$ one may decrease any one ordinary coordinate a little. Thus coordinatewise progress suffices.
+Call a tree cut mixed if ordinary arcs cross it in both directions and let $q$ count such cuts.
+
+\section{Pairwise balanced transfers}\label{balanced}
+Suppose that $H$ is split at both endpoints and each unordered row pair has the same total ordinary width in both directions. The tree shares agree at the two endpoints, since the full transfers have zero net balance. For each tree edge $h$ let $k_h$ be its smaller share. For each participating pair $P$ write $P$ also for its tree path and let $W_P$ denote its total width in one direction. Put $k(P)=\min_{h\in P}k_h$.
+
+\begin{theorem}\label{pairedbound}
+Choose a set $R$ of tree edges such that each path $P$ with $W_P>k(P)$ contains some $h\in R$ with $k_h=k(P)$. There is a coordinatewise nondecreasing path with at most $D+|R|$ whole edges. In particular one can always take the $q$ mixed edges for $R$.
+\end{theorem}
+\begin{proof}
+First aggregate the physical columns in each direction of a pair into one transfer. A pair with $W_P\le k(P)$ can be sent in full one way and then back. The tree compensates along $P$ and returns to its starting values. Assign each remaining pair to one eligible $h$ in $R$. Process the nonempty groups one at a time. Paths of different pairs may overlap.
+
+Fix a group, put $k=k_h$, and mark a share of size $k$ on $h$, breaking a tie once for the entire group. In each pair call the transfer decreasing this marked share forward. Use any order of the pairs.
+\begin{enumerate}
+\item Start the first forward transfer with $k$ units, making $h$ tight.
+\item At the current pair the forward amount is $k$ and its reverse amount is zero. Increase both by $W_P-k$, completing the forward transfer.
+\item If another pair follows, increase the current reverse and the next forward simultaneously by $k$. This keeps $h$ tight and sets up the next pair. Repeat step 2. At the last pair send the remaining $k$ units in reverse alone.
+\end{enumerate}
+At each listed stop at most one pair has a nonzero net transfer, of size at most the smallest share along its path. This proves feasibility at the stops and by interpolation throughout each move. When there is a partially filled transfer, $h$ is tight and the open graph lies in the tree minus $h$ plus one crossing edge. Otherwise it lies in the tree. In a single-transfer move the open graph lies in the tree plus one edge. In a simultaneous move it lies in the tree minus $h$ plus two crossing edges. The stops are vertices and the nonconstant moves are whole edges by cycle rank, even with simultaneous blockers. The group restores all tree shares and takes one more step than its number of aggregate transfers. Every edge on a participating path is mixed.
+
+Finally implement each aggregate coordinate as a fixed list of physical columns filled in sequence. Break steps at the internal prefix sums of their widths. At an original stop the open graph only loses edges under this substitution. At a new breakpoint strictly inside a move, a moving aggregate arc on the unique open cycle disappears from the physical open graph, leaving a forest. Between breakpoints the rank is at most one. Each internal prefix adds at most one step by monotonicity, covered by the increase in the ordinary column count. This proves the result for arbitrary positive physical widths.
+\end{proof}
+
+\section{A lower bound allowing excursions outside the face}\label{lower}
+\begin{lemma}
+Assume the complete transportation polytope is nondegenerate, with a shared split tree and pure ordinary columns as in Appendix~\ref{model}. For each ordinary column $e$ let $P_e$ be the path in $H$ between its two rows. Retain those paths for which $U_e$ is at least the smallest \emph{total} tree column width on $P_e$. Let $\rho$ be the minimum number of tree edges meeting all retained paths. Every edge path from $x$ to $v$ in the complete table has length at least $D+\rho$.
+\end{lemma}
+\begin{proof}
+Every step enters exactly one new cell. The positive support is a spanning tree in the bipartite row-column graph, and adjacent bases exchange one cell. Charge one entry for each of the $D$ ordinary target cells. Let $J$ contain the tree columns in which an initially positive cell vanishes somewhere on the path. Each requires at least one further entry to restore that cell.
+
+Consider a retained $P_e$ disjoint from $J$. If column $e$ uses only its two original rows at every vertex, both cannot be positive simultaneously, since the whole bipartite path through the tree columns of $P_e$ stays positive. Consequently $e$ must switch all its mass in a single step. The entering cell creates the unique cycle through that path and the old cell in $e$, forcing a change of magnitude $U_e$ in every traversed tree column. Both shares on each traversed tree column remain positive, so this magnitude must be strictly smaller than its total width, a contradiction. Thus a cell outside the two rows of $e$ must enter. This extra entry is distinct for every such $e$ and distinct from the earlier charges. Adding one arbitrary edge of each still unhit path to $J$ gives a hitting set, proving the bound.
+\end{proof}
+
+\begin{corollary}[When the hitting bound is exact]\label{compat}
+In the nondegenerate setting of the lemma with balanced transfers, suppose a minimum hitting set of size $\rho$ also satisfies the minimum-share condition of Theorem~\ref{pairedbound}. Then the undirected and nondecreasing distances on the complete table equal $D+\rho$. If $v$ uniquely maximizes the reward, so does the strictly improving distance.
+\end{corollary}
+\begin{proof}
+Use that hitting set for $R$. Every nonconstant step changes an ordinary coordinate because the tree flows are determined by them. Under uniqueness every ordinary coefficient is strictly positive, so the constructed path strictly improves. The lower bound applies to every path in the full table.
+\end{proof}
+In particular this criterion always holds if each pair has one physical column in each direction, every tree edge has the same smaller share, and each pair width is at least the smallest total tree-column width along its path. On the star in Section~\ref{construction}, the smaller shares are all one and the total widths are all $r$. A hitting set is exactly a vertex cover. Lemma~\ref{decode} further shows that an uncovered edge costs two outside entries.
+
+\begin{corollary}[Equality on the complete table]\label{densecor}
+For every row tree $H$ there are nondegenerate complete transportation tables with all $r(r-1)$ transfer directions present, and an objective with a unique maximizer $v$, for which the undirected, nondecreasing and strictly improving distances from $x$ to $v$ all equal $D+r-1=r^2-1$.
+\end{corollary}
+\begin{proof}
+Index the $r-1$ tree edges from zero. Use two equal shares $3^i$ on tree column $i$ at both endpoints. Give each ordered row pair a single ordinary column of width $M=3^{r-1}$. These data define common margins. A proper nonempty row subset has total margin modulo $M$ with ternary digits in $\{0,1,2\}$ and at least one digit one, since a tree edge crosses its cut. A column subset has only digits zero or two. Hence no proper row subset balances a column subset. Every feasible support is connected and every vertex is nondegenerate.
+
+Each tree edge $i$ is parallel in the row graph to an ordinary transfer of width $M>2\cdot 3^i$. Thus all single-edge paths occur among the retained paths and $\rho=r-1$. The lemma gives the lower bound without any restriction to $F$.
+
+Give the target cell of each ordinary column reward one and the other cells in $F$ reward zero. Give cells outside the support defining $F$ reward $-(r+1)$. The target uniquely maximizes the objective since it collects all ordinary rewards, uses no outside cell, and the tree determines the rest. Each step of the paired construction increases at least one target amount and decreases none. This supplies a strictly improving path of the required length.
+\end{proof}
+
+\section{A local order test}\label{order}
+For a row $u$, form $G_u$ on the components of $H-u$. Include each ordinary arc between distinct components with its indicated direction. Ignore arcs incident with $u$ and loops in the quotient. Opposite arcs constitute a directed cycle of length two.
+\begin{theorem}\label{main}
+If every $G_u$ is acyclic, there is an edge path in $F$ from $x$ to $v$ with nondecreasing ordinary coordinates and length at most
+\[
+                    D+q\ \le\ D+r-1 .
+\]
+More generally the same conclusion holds if the following test passes for each row $u$ and each branch $B$ belonging to a nonsingleton strongly connected component $K$ of $G_u$. At least one of these two alternatives must hold, chosen separately for each branch.
+\begin{enumerate}
+\item All ordinary arcs leaving $B$, including those ending at $u$, have a common tail in $B$. The distinct out-neighbors of $B$ inside $K$ can be linearly ordered so that if $Y$ precedes $Z$, every directed path from $Z$ to $B$ in $G_u$ passes through $Y$.
+\item All ordinary arcs leaving $B$ end in a single successor branch in $K$. There are no exits ending at $u$ in this case.
+\end{enumerate}
+\end{theorem}
+The test is finite and polynomial. For each pair of successors, delete one and check if the other can still reach $B$. Impose the forced comparisons and check for a compatible ordering. On a star only the test at the center matters and the common tail is automatic. In particular a leaf cycle with forward shortcuts from a single leaf passes: number the other leaves in return order and try the latest destination first. No ratio condition is placed on the margins. If $v$ is the unique maximizer, all $g_e>0$ and every step strictly improves the objective.
+
+\subsection{Growing a directed tree toward a root}
+First assume no feasible point has a cut with all its crossing arcs at bounds. Call an arc open when strictly between its bounds. The open arcs at a vertex form a spanning tree $T$: a cycle would permit motion both ways, and connectivity follows from the cut assumption. Conversely a feasible forest of open arcs determines a vertex once the other values are fixed.
+
+Maintain a root so that every open ordinary arc points toward it along $T$. Initially $T=H$ and any root works. Let $S$ be the component of the root using just open tree columns of $H$. It is a connected subtree of $H$. Rerooting anywhere in $S$ preserves the invariant. No open ordinary arc has its tail in $S$, by uniqueness of paths to the root.
+
+Enter a closed arc in a feasible direction with traversal tail in $S$. Return from its head to that tail along $T$. All ordinary arcs on this return path are traversed forward. We enter an ordinary arc only at zero, always forward. Fixing all closed arcs except the entering arc leaves a one-dimensional face, since adding the arc creates precisely one independent cycle. Take its full step. The other vertex has a spanning open tree, so exactly one arc blocks. Root the new tree at the traversal tail of the blocker. Indeed, the directed cycle minus the blocker points toward this row, and the off-cycle branches retain their orientation after rerooting at the entering tail before moving. This includes the case that the entering arc itself blocks.
+
+While unfinished ordinary arcs ($t_e<U_e$) remain, first take one with tail in $S$ if possible, including one internal to $S$. It must be at zero. For the cyclic extension, use one fixed list at each tail, entering only the first unfinished arc on that list. Order the $H$ paths from that tail to the heads lexicographically, with the following local comparisons. At $u$ approached from branch $B$ in a nonsingleton component $K$, continuations into successor branches in $K$ come first, in the order of the test. Ending at $u$ and all other choices come later. Break unspecified ties arbitrarily, fixing them throughout. This is a consistent list: compare paths only at their first difference, using the same order for all paths sharing a prefix.
+
+\begin{lemma}\label{source}
+When ordinary work remains but there is no such ordinary entry, some component $X$ of $H-S$ has an unfinished outgoing ordinary arc across its cut and no unfinished incoming arc.
+\end{lemma}
+\begin{proof}
+$S$ is proper. Some open ordinary arc enters $S$, by following $T$ toward its root from outside. Consider unfinished arcs between distinct components of $H-S$. Under the local acyclicity hypothesis this digraph is acyclic. Indeed, given a directed cycle of components, take the attachment row $u\in S$ of one component on the cycle. That component stays separate in $H-u$. Every other component maps into a different branch from the chosen one, though some may merge with each other. Projecting the cycle and dropping loops gives a nonempty directed closed walk in $G_u$, a contradiction. Follow predecessors from a component sending flow into $S$ until reaching a source. No unfinished arc starts in $S$, proving the claim.
+
+For the cyclic extension suppose that distinct outside components form a directed cycle $C$, with an unfinished ordinary arc chosen for each transition. Every such component is attached to $S$ by a closed edge of $H$. Start in any one of them and follow $T$ toward the root. The first arc $g$ leaving this component is open and ordinary. We show that its head lies in another component of $C$.
+
+Trace the path in $H$ from the tail of $g$ to its head, beginning the inspection at the attachment row in $S$. At each inspected row $u\in S$ let $B$ be the branch we have come from. Inductively, $B$ contains a component of $C$ and its complement contains another. This holds at the attachment. Each component of $C$ is contained entirely in one branch of $H-u$. Projecting $C$ and dropping loops therefore gives a nontrivial closed walk through $B$. Choose a transition $f$ of $C$ projecting from $B$ to another branch $Z$. In particular $B$ and $Z$ belong to one nonsingleton component of $G_u$.
+
+The arc $g$ leaves $B$, even if its head is $u$. Under the second alternative it must continue to $Z$. Under the first alternative $g$ and $f$ share a tail. Their tree paths share the prefix through $u$. Since $f$ is unfinished, it was unfinished when $g$ entered. Hence $g$ cannot stop at $u$ and must continue to $Z$ or to an earlier successor $Y$. In the latter case the projected return walk from $Z$ to $B$ contains a path from $Z$ to $B$, so it visits $Y$. In every case the next branch contains a component of $C$.
+
+If the next row is still in $S$, the new incoming branch contains the original component, and its complement contains the component just found. This proves the induction. Eventually the path leaves $S$, whereupon the chosen branch is itself a component of $C$ and contains the head of $g$. The same reasoning applies whenever the path in $T$ toward the root exits any component of $C$, regardless of its entry row. It could never reach $S$, a contradiction. This proves acyclicity of the residual quotient, as required.
+\end{proof}
+
+The unique $H$ edge joining $S$ to $X$ is closed. Measure its flow toward $X$ (use the complement if necessary). By summing balances on $X$, its remaining increase to the target equals total unfinished outgoing volume across the cut minus unfinished incoming volume. This is strictly positive. The target is interior, so this edge is at its lower bound in this orientation. Enter it from $S$ toward $X$. Its return path contains an ordinary arc, since the open $H$ edges alone do not connect the two rows. Throughout the rest of the construction the cut has no unfinished incoming ordinary arc. Consequently the released flow can only increase and never exceed its interior target. This tree edge cannot hit another bound, even the one just left.
+
+Each pivot therefore completes an ordinary arc or hits a tree bound for the first and only time on that column. A nonmixed cut has monotone tree flow between two interior values and never blocks. This proves termination within $D+q$ pivots, since a pivot is available until $t=U$, which uniquely determines $v$.
+
+\subsection{Ties, sharpness and scope}
+For degeneracy, work in flow coordinates. Leave all ordinary bounds and node balances unchanged. Expand both bounds of tree edge $i$ outward by $\tau 2^i$, $i=0,\ldots,r-2$. This is an auxiliary box on the same affine space. Both original endpoints remain tree vertices. Every nontrivial cut crosses some tree edge, so every all-bound cut equation has nonzero coefficient of $\tau$ by domination of the largest power. For sufficiently small positive $\tau$ all such equations fail. Along a sequence tending to zero choose a fixed finite pivot pattern and bound labels, possible by the uniform length bound. Vertex flows converge by tree elimination. Their open subgraphs in the limit are forests, so they remain vertices. The open arcs at the midpoint of two consecutive limiting vertices lie in a tree plus one chord, so the smallest face of these two vertices has dimension at most one by the incidence rank formula. Remove collapsed steps. All remaining steps are whole edges of $F$, hence of the original polytope, and preserve coordinate monotonicity. This proves Theorem~\ref{main}.
+
+\begin{corollary}[Different initial splits]\label{different}
+After fixed columns are removed, suppose each column has exactly two rows in the union of the endpoint supports. Keep the target split tree $H$. Assume the entire set of split columns at $x$ forms a spanning tree $T_0$, possibly different from $H$. The tail of each ordinary arc is the row receiving its whole mass at $v$. Suppose the open ordinary arcs in $T_0$ point toward a common root, and at each such tail its open arc is first in a compatible list. The latter requirement is automatic in the acyclic case. Under the local test, the bound improves to
+\[
+             D+\#\{\text{mixed edges of }H\text{ open at }x\}.
+\]
+\end{corollary}
+\begin{proof}
+Every ordinary amount at $x$ is below its upper bound by the support assumption. Every ordinary coordinate still admits an individual decrease at $v$. Initialize with $T_0$ and the indicated root. The priority argument for an initially open arc uses its first position in place of its entry time. A tree column closed at the start cannot block: once released, its cut flow moves monotonically to its interior target. Nonmixed cuts are monotone from the start. For the perturbation, put each initially closed arc at its corresponding perturbed bound and solve the balances on $T_0$. The open values stay interior by continuity. The target needs no change. The same limiting proof now applies.
+\end{proof}
+
+\paragraph{Sharpness within the class.}
+Take a star centered at row $0$, with ordinary cycle $0\to1\to\cdots\to r-1\to0$, one arc per transition, each of width $M=3^{r-1}$. Tree column $i$ has both shares $3^{i-1}$ at both endpoints, $1\le i<r$. At any feasible point the difference of two successive ordinary amounts at leaf $i$ has absolute value at most $3^{i-1}$. When the first ordinary column reaches $M$, all ordinary amounts are positive since the sum of these bounds is less than $M$. Every cut has a tree edge across it, and its all-bound balance relative to $x$ would equate a nonempty signed sum of distinct powers below $M$ to a multiple of $M$, impossible. Thus at every step exactly one previously closed variable can start moving. At least $r$ steps are necessary up to and including the first completion. At that step all other ordinary amounts are interior and at most one new completion occurs per subsequent step. The face distance is therefore at least $2r-1=D+q$, attained by the theorem. This argument concerns paths in $F$.
+
+\paragraph{Dense example.}
+For a star take both directions between the center and each leaf, and $i\to j$ for every pair of leaves $i<j$. The leaf graph is acyclic although the bipartite incidence graph between mixed cuts and directed groups contains the subdivision of a complete graph. For at least four leaves its core has cut degrees at least three. Arbitrary positive ordinary widths are possible by choosing sufficiently large initial tree shares on both sides. For a nonstar cyclic example, take a path $0,1,2,3$ with transfers $0\leftrightarrow 2$ and $2\to 1$, and arbitrary transfers within $\{2,3\}$ provided row $3$ sends nothing across the cut at $1$. The only cyclic test is at $1$, and the priority at $2$ puts $2\to0$ before $2\to1$. Conversely a bidirected triangle on three leaves violates the local order test. No conclusion about impossibility of a short path follows from failing the test.
+
+\section{An alternative test using column widths}\label{widthapp}
+There is also a numerical criterion, independent of the local order test. It can be used on bidirected complete graphs. Use the same model with two allowed rows per remaining column and assume that $H$ is the target split tree. The initial split tree $T_0$ may differ from $H$, with its open ordinary arcs pointing toward a common root. No initial priority is required.
+
+For each proper nonempty connected set $S$ in $H$ and each component $X$ of $H-S$, let $a_X$ denote its row adjacent to $S$. Measure the joining column in the direction $S\to X$, writing $y_X$ for its current flow, $W_X$ for its width, and $v_X$ for its terminal flow. Thus $c_X=W_X-v_X$ is the terminal share at $a_X$. Write $m_S(X)$ for the total widths of ordinary arcs with head in $X$ and tail in a \emph{different} component of $H-S$. Arcs from $S$ are excluded.
+
+\begin{theorem}\label{width}
+Suppose that for every such $S$ some outside component satisfies
+\[
+                          m_S(X)\le c_X .
+\]
+Then the bound of Corollary~\ref{different} holds. The hypothesis can be checked in $O(D+r^2)$ arithmetic operations and comparisons.
+\end{theorem}
+\begin{proof}
+Use the same perturbation and initial tree as before. Translate each expanded tree interval to start at zero. This adds $\tau 2^i$ to both terminal shares on edge $i$ and keeps all ordinary widths unchanged. Hence for each $S$ some $m_S(X)<c_X$ in the perturbed system. All subsequent quantities in the path argument refer to this system.
+
+Let $O_X,I_X$ be the sums of remaining ordinary amounts $U_e-t_e$ leaving and entering a side $X$ of a tree cut. The balance equation is
+\[
+                      v_X-y_X=O_X-I_X .
+\]
+Modify the root invariant by temporarily directing some open tree columns toward the root, just like open ordinary arcs. Define $S$ using only the open tree columns with no temporary direction. A closed tree edge with traversal tail in $S$ can be released into a side $X$ at $y_X=0$ if $O_X<W_X$. Give it this temporary direction starting with the releasing pivot. Retain it until $I_X<y_X$, testing all such edges after each pivot. The side used in this test is the original side of release, even when the root changes.
+
+Indeed, while directed the flow cannot decrease, and the releasing step makes it positive. From release onward its cumulative increase is bounded above by the outgoing amount remaining at release, even if the direction is later dropped. To see this, sum the positive changes of $y_X$ and use the cut equation and coordinate monotonicity. This excludes the upper bound. After dropping the direction, the total possible decrease is at most the then remaining incoming amount, strictly less than the current flow. Thus neither bound can block again. The same reasoning excludes a block on the releasing pivot itself. The rule for changing the root preserves all retained directions because the cycle minus its blocker points to the new root.
+
+If ordinary work remains, use an unfinished ordinary arc from $S$ whenever possible. Otherwise $S$ is proper. Choose $X$ with $m_S(X)<c_X$. No unfinished arc starts in $S$, so $I_X\le m_S(X)<c_X$. An open joining edge would have to be temporarily directed from $X$ to $S$. The condition for retaining that opposite direction reads $O_X\ge W_X-y_X$, because the incoming remainder on its original side equals $O_X$. This implies $I_X\ge W_X-v_X=c_X$, impossible. A closed edge at $y_X=W_X$ is also impossible since then $I_X=O_X+c_X$. Thus $y_X=0$ and $O_X=v_X+I_X<W_X$. This is exactly an available release. Every pivot changes an ordinary amount since $H$ contains no cycle. Counting blockers and passing to the limit now work as before.
+
+For the test, call $S$ bad if it violates the hypothesis. Partition $H$ into connected blocks, initially singletons. If a block $S$ has no qualifying branch, return it as a bad set. Otherwise let each block point across a qualifying edge to a neighboring block. A nonsingleton tree with one outgoing choice per vertex contains a mutually pointing pair. Merge one such pair and repeat until a single block remains.
+
+Every bad set is a union of blocks at every stage. Indeed if it contains a block $S$, it must contain the neighboring row $a_X$ across the chosen edge. Otherwise $X$ would remain an entire branch of that bad set with the same joining edge and no larger incoming weight from the other branches. Thus a mutually pointing pair cannot be separated, proving the induction. Reaching a single block rules out any proper bad set.
+
+For the running time, aggregate the ordinary widths by ordered row pair. For each of the $2(r-1)$ oriented tree sides $X$ and row $i$, compute the total width $b_i(X)$ from $i$ into $X$. One subtree sum pass per row gives these vectors, including complementary sides. Precompute $B_X=\sum_{i\notin X}b_i(X)$ using subtree membership. Store at a block $S$ the vector of sums of $b_i$ over $i\in S$. For each boundary edge, $m_S(X)=B_X-\sum_{i\in S} b_i(X)$ takes constant time. Each merger, including a scan of both directions of all tree edges and an update of row labels, costs $O(r)$. This proves the stated bound for testing, independent of path output.
+\end{proof}
+For example, use a star with three leaves, both directions between every pair of rows, widths one between leaves and ten at the center. Both shares of each tree column are two at both endpoints. Each leaf receives at most two from the other leaves when the center lies in $S$. Otherwise there is just one outside component. The numerical criterion applies with equality in the largest leaf graph, even though the local ordering test fails. If all ordinary widths are ten instead, both tests fail. These failures concern the certificates only.
+
+\paragraph{Nonbalanced examples with small integers.}
+The equality in Corollary~\ref{densecor} holds with unequal opposite widths and integer margins of polynomial size. Number the rows in any order. For each $i<j$ give $i\to j$ width two and $j\to i$ width one, adding $10r^2$ to both widths for tree neighbors. Set each terminal tree share to $2r^2$. Obtain the initial shares by balancing the ordinary transfers on the tree. Each change is bounded by the number of pairs crossing its cut, at most $r^2$, so the initial shares are positive.
+
+Multiply all quantities by $r$. Root $H$ arbitrarily. For every child subtree of size $s$, add $s$ to the child share and subtract $s$ from the parent share of its joining column at both endpoints. All shares remain positive and every column width stays divisible by $r$. The net correction at a nonroot row is one and at the root it is $-(r-1)$. Thus every row margin is one modulo $r$, ruling out a balanced proper row subset. All columns have width $O(r^3)$. Between distinct outside components there are no transfers on tree-neighbor pairs. Hence $m_S(X)\le 2r|X|(r-|X|)\le r^3/2$, whereas the corrected terminal share at the branch row is at least $2r^3-(r-1)$. Theorem~\ref{width} applies. Each tree-neighbor transfer still exceeds the corresponding tree column width, so the lower bound in Appendix~\ref{lower} and the objective of Corollary~\ref{densecor} again give equality in all three distances.
+
+\section{Comparison with hypergraphic polytopes}\label{comparison}
+The vertex-cover reduction of Cardinal and Steiner~\cite[proof of Theorem 4.3 and Claim 5.4]{cs} gives distance $12m+2\tau(G)$. We show that whenever $G$ has an edge, the resulting hypergraphic polytope has a nonsimple face.
+
+Each graph vertex $w$ contributes a pair $\{w^-,w^+\}$. Each edge $u\prec v$ has its own center $c$ and six leaves. The star contains the six center--leaf pairs and all triples consisting of $c$ and two distinct leaves. The remaining links for this edge are $\{c,u^-\}$, $\{u^+,v^-\}$ and the pairs joining $v^+$ to each leaf.
+
+Fix one edge and one of its leaves $z$. Expose a face by \emph{maximizing} a linear functional with zero weights on $S=\{c,z,u^-,u^+,v^-,v^+\}$ and distinct positive weights elsewhere. In the Minkowski sum of hyperedge simplices, every summand meeting the complement of $S$ contributes a single point. In particular, every triple meets that complement. The pairs contained in $S$ are exactly the edges of the cycle $c,u^-,u^+,v^-,v^+,z,c$.
+
+Up to translation, the face is the graphical zonotope of this six-cycle, of dimension five by incidence rank. A functional assigning alternating high and low weights around the cycle exposes a vertex. For each edge of the cycle, tie the weights of its endpoints at an intermediate value. The other five comparisons remain strict and unchanged, so this exposes an incident edge parallel to the chosen segment. These six directions are distinct. The face is therefore nonsimple, whereas every face of a simple polytope is simple.
+
+% RC2-BEGIN layout
+\clearpage
+% RC2-END
+\section{Reproducibility}
+The proofs are independent of the experiments. The supplement uses exact integer and rational arithmetic. Its integration test applies the unperturbed pivot rule to the following inputs. The first two rows enumerate all ordered distinct vertex pairs and compare with breadth-first search on the full graph under each of the three rules. The third row uses the fixed objective and destination and compares path lengths with the exact cover formula.
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+Input & Paths & Check\\
+\midrule
+$B_{2,3}$ & 30 & 6 vertices, 6 edges\\
+$B_{3,4}$ & 9,120 & 96 vertices, 288 edges\\
+Fixed target, 2--5 graph vertices & 842 & 182 paths longer than optimum\\
+Scaled margins and rational rewards & 192 & Positive gain at each step\\
+\bottomrule
+\end{tabular}
+\end{center}
+There were 40,075 pivots in the 10,184 paths. The checks include balances, nonnegativity, adjacency, strict gain and the final vertex. The two small graph enumerations use the target-support reward for each destination. The rational runs use unequal reduced rewards and include denominators up to $2^{140}$ in their generation. The test counts are for the supplied tie-breaking rule. They do not estimate an approximation ratio for arbitrary instances.
+
+\section*{Acknowledgements and AI methodology}
+OpenAI Codex was used extensively throughout this work, including the development and revision of the constructions, proofs and exposition, literature searches, the preparation of the \LaTeX{} manuscript, and the generation and execution of the verification programs. Separate model sessions checked arguments and searched for counterexamples. These checks can share failure modes. The mathematical results are argued in the proofs above. The experiments test finite instances and do not certify the general claims.
+
+\clearpage
+\small
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{ak} P. Alimonti and V. Kann. Some APX-completeness results for cubic graphs. Theoretical Computer Science 237 (2000), 123--134.
+\bibitem{bs} A. E. Black and R. Steiner. \href{https://arxiv.org/abs/2603.05482v2}{Finding Short Paths on Simple Polytopes}. arXiv:2603.05482v2, Section 5.
+\bibitem{bdl} M. Blanchard, J. A. De Loera and Q. Louveaux.
+\href{https://arxiv.org/abs/2001.09575v1}{On the Length of Monotone Paths in Polyhedra}. arXiv:2001.09575v1, Conjecture 4.2.
+\bibitem{bdf} S. Borgwardt, J. A. De Loera and E. Finhold.
+\href{https://arxiv.org/abs/1603.00325v3}{The Diameters of Network-flow Polytopes satisfy the Hirsch Conjecture}. arXiv:1603.00325v3, Theorems 1 and 2.
+\bibitem{bdfm} S. Borgwardt, J. A. De Loera, E. Finhold and J. Miller.
+\href{https://arxiv.org/abs/1411.1701v3}{The Hierarchy of Circuit Diameters and Transportation Polytopes}. arXiv:1411.1701v3, Section 5.
+\bibitem{bhs} G. Brightwell, J. van den Heuvel and L. Stougie.
+\href{https://doi.org/10.1007/s00493-006-0010-5}{A linear bound on the diameter of the transportation polytope}. Combinatorica 26 (2006), 133--139.
+\bibitem{independent} J. Cardinal, K. Mann, A. Suzuki, T. Suzuki, Y. Tamura and X. Zhou. \href{https://arxiv.org/abs/2604.24132v2}{Finding shortest reconfiguration sequences on independent set polytopes}. arXiv:2604.24132v2 (2026).
+\bibitem{matching} J. Cardinal and R. Steiner. \href{https://arxiv.org/abs/2210.14608}{Inapproximability of shortest paths on perfect matching polytopes}. arXiv:2210.14608.
+\bibitem{cs} J. Cardinal and R. Steiner. \href{https://escholarship.org/uc/item/9zn8j5c8}{Shortest paths on polymatroids and hypergraphic polytopes}. Combinatorial Theory 5(3) (2025), article 3.
+\bibitem{dks} J. A. De Loera, S. Kafer and L. Sanit\`a.
+\href{https://doi.org/10.1137/21M1419994}{Pivot rules for circuit-augmentation algorithms in linear optimization}. SIAM Journal on Optimization 32 (2022), 2156--2179. See also \href{https://arxiv.org/abs/1909.12863}{arXiv:1909.12863}, Theorem 2.
+\bibitem{dk} J. A. De Loera and E. D. Kim.
+\href{https://juillet.perso.math.cnrs.fr/gtto/PolyTrans.pdf}{Combinatorics and geometry of transportation polytopes}. Theorem 2.20 and reference [97] (C. Hurkens, personal communication, 2007).
+\bibitem{dj} M. Domokos and D. Jo\'o.
+\href{https://arxiv.org/abs/1402.5096v1}{On the equations and classification of toric quiver varieties}. arXiv:1402.5096v1, Section 4.
+\bibitem{dorfer} J. Dorfer.
+\href{https://arxiv.org/abs/2602.22874}{Flip distance between triangulations of convex polygons is NP-complete}. arXiv:2602.22874.
+\bibitem{gvy} N. Garg, V. V. Vazirani and M. Yannakakis. Primal-dual approximation algorithms for integral flow and multicut in trees. Algorithmica 18 (1997), 3--20.
+\bibitem{kw} V. Klee and D. W. Walkup.
+\href{https://doi.org/10.1007/BF02395040}{The $d$-step conjecture for polyhedra of dimension $d<6$}. Acta Mathematica 117 (1967), 53--78.
+\bibitem{lm} V. Livanos and C. Ma. \href{https://arxiv.org/abs/2612.22761}{Inapproximability of Distance and Diameter for Perfect Matching Polytopes}. arXiv:2612.22761.
+\bibitem{orlin} J. B. Orlin.
+\href{https://doi.org/10.1007/BF02614365}{A polynomial time primal network simplex algorithm for minimum cost flows}.
+Mathematical Programming 78 (1997), 109--129.
+\bibitem{santos} F. Santos.
+\href{https://doi.org/10.4007/annals.2012.176.1.7}{A counterexample to the Hirsch conjecture}. Annals of Mathematics 176 (2012), 383--412.
+\bibitem{todd} M. J. Todd.
+\href{https://doi.org/10.1287/moor.5.4.599}{The monotonic bounded Hirsch conjecture is false for dimension at least 4}. Mathematics of Operations Research 5 (1980), 599--601.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,2 @@
+box {'cases': 1500, 'distinct': 1035, 'steps': 2031, 'tight': 842}
+loops, bridge, and 10001-arc cycle PASS

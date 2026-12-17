@@ -1,0 +1,10 @@
+SHA256 cd0491381472a034a70f6e109987f9dffb64bdcbdf121fe347bb13d1e8efee2b
+small False rows 2 full False vertices 6 edges 6 undirected/nondecreasing/strict [3, 3, 3]
+small True rows 2 full False vertices 6 edges 6 undirected/nondecreasing/strict [3, 3, 3]
+small False rows 2 full True vertices 6 edges 6 undirected/nondecreasing/strict [3, 3, 3]
+small True rows 2 full True vertices 6 edges 6 undirected/nondecreasing/strict [3, 3, 3]
+small False rows 3 full False vertices 198 edges 594 undirected/nondecreasing/strict [8, 8, 8]
+small True rows 3 full False vertices 144 edges 432 undirected/nondecreasing/strict [8, 8, 8]
+small False rows 3 full True vertices 13680 edges 95760 undirected/nondecreasing/strict [8, 8, 8]
+small True rows 3 full True vertices 8736 edges 61152 undirected/nondecreasing/strict [8, 8, 8]
+PASS

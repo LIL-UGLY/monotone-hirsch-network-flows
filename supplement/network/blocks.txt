@@ -1,0 +1,1 @@
+[('flat', 12), ('multiblock', 648), ('pairs', 19848), ('redundant', 17670), ('steps', 42360), ('sufficient', 19830)]

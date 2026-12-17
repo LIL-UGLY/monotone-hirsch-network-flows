@@ -1,0 +1,6 @@
+width test: accepted 383 rejected 427 connected sets checked 49997
+paired {'cases': 288, 'edges': 29612, 'tight': 18, 'physical': 32102, 'prefixes': 18404, 'handoffs': 4604}
+dense equality [(0, 1)] 6 vertices; distances [3, 3, 3]
+dense equality [(0, 1), (0, 2)] 198 vertices; distances [8, 8, 8]
+dense equality [(1, 0), (1, 2)] 198 vertices; distances [8, 8, 8]
+dense equality [(2, 0), (2, 1)] 198 vertices; distances [8, 8, 8]
