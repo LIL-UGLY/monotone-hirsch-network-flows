@@ -1,0 +1,13 @@
+\colorlet{navy}{Ink}
+\colorlet{muted}{Note}
+\colorlet{rust}{Stop}
+\colorlet{edge}{Rule}
+\colorlet{mist}{PaperBlue}
+\colorlet{lightred}{PaperRed}
+\definecolor{sea}{HTML}{006D68}
+\definecolor{lightsea}{HTML}{E0F1ED}
+\newcommand{\micro}[1]{{\small\sffamily\bfseries\color{Ink}#1}}
+\tikzset{vertex/.style={circle,draw=navy,line width=.8pt,minimum size=19pt,inner sep=0pt,fill=white,text=navy,font=\small},
+hub/.style={vertex,fill=navy,text=white},move/.style={sea,->,>=stealth,line width=1.3pt},
+ghost/.style={rust,dashed,->,>=stealth,line width=1pt},
+spoke/.style={navy,line width=1.2pt},smalltext/.style={text=muted,font=\small\sffamily},tag/.style={font=\footnotesize\sffamily\bfseries,text=navy}}

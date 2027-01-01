@@ -1,0 +1,21 @@
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \v/\s/\c in {0/1/mist,8/2/lightsea}{
+  \fill[\c,rounded corners=6pt] (\v,0) rectangle ++(6.6,2.75);
+  \node[tag] at (\v+3.3,2.35) {Block $\s$};
+}
+\foreach \n/\x/\name in {1/.75/c_1,2/3.30/b_1,3/5.85/a_1,4/8.75/a_2,5/11.30/b_2,6/13.85/c_2}{
+\node[vertex] (z\n) at (\x,1.25) {$\name$};}
+\foreach \i/\j in {1/2,2/3,4/5,5/6}{
+  \draw[move] (z\i) to[bend left=23] (z\j);
+  \draw[move] (z\j) to[bend left=23] (z\i);
+}
+\draw[ghost] (z4) to[bend right=27] node[above,text=rust,font=\footnotesize\sffamily] {first 7} (z3);
+\draw[navy,->,>=stealth,thick] (z3) to[bend right=27] node[below,text=navy,font=\footnotesize\sffamily] {defer 7} (z4);
+\node[smalltext] at (2.02,.40) {\footnotesize $336 / 168$};
+\node[smalltext] at (4.58,.40) {\footnotesize $168 / 168$};
+\node[smalltext] at (10.02,.40) {\footnotesize $168 / 168$};
+\node[smalltext] at (12.58,.40) {\footnotesize $168 / 336$};
+\end{tikzpicture}
+\caption{The six-leaf chain. Each internal label gives rightward then leftward width. Both cross-block widths are 7. Fill the backward arc $a_2\to a_1$ first. Defer $a_1\to a_2$ until the suffix. The spokes are omitted. Each block has two directed two-cycles sharing a leaf. This uses the local-prefix alternative of Theorem~\ref{star:order}, witnessed by steps 2--5 and 6--9 in Table~\ref{star:trace}.}\label{fig:order}
+\end{figure}

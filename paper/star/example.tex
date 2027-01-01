@@ -1,0 +1,15 @@
+\clearpage
+\subsection{Fourteen edges on the six-leaf chain}\label{star:six}
+Use the ordinary widths in Figure~\ref{fig:order}. In each triple $(a,b,c)$ the spoke widths are $(168,392,336)$, the initial shares are $(120,64,288)$ and the target shares are $(120,232,120)$. Every column width is divisible by 7 and each row margin is 1 modulo 7. Thus the complete table is nondegenerate.
+
+\input{star/order}
+\paragraph{Where the single-exit rule stops.}
+The contracted open graph is a tree. With outdegree at most one it has a unique sink. Every allowed cycle starts with one unused arc from that sink and follows the forced path back. Enumerate those choices to the first bound, merging equal progress vectors. In each orientation we find 1,716 states, 2,728 transitions, 581 dead ends and no acyclic remainder.
+
+\paragraph{A local choice that succeeds.}
+The first move changes the two $a$ shares to 127 and 113. For each block, work on $b,c$ first and then on $a,b$. At the end of step 9 the shares are $(0,143,336)$ and $(0,129,336)$. The unstarted $a_1\to a_2$ is the only unfinished arc omitted from Figure~\ref{fig:contraction}.
+\par
+Table~\ref{star:trace} lists the full path. Steps 2--9 are two local prefixes. The interblock column left for step 11 points forward, so it creates no residual directed cycle. The path takes 14 of the allowed 16 steps. We do not claim it is shortest.
+\begin{table}[!htbp]\input{star/trace}
+\caption{Increase each listed coordinate by the stated amount. A double arrow denotes opposite columns. After step 9, five columns are full and four spokes closed. Steps 10--14 fill the remaining five columns.}
+\label{star:trace}\end{table}

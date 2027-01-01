@@ -1,0 +1,51 @@
+\section{One extra pivot per leaf on a shared star}\label{star}
+With unequal transfer widths, contracting split spokes can hide independent transfers at different leaves (Figure~\ref{fig:contraction}). We show how to finish them with one extra pivot per leaf.
+
+\paragraph{The star model.}
+Remove single-row columns of $F$ and adjust margins. Each of $\ell=r-1$ spokes splits positively between row 0 and a distinct leaf at both endpoints. Every other column changes rows in full. Draw it from its target $i$ to its initial row $j$. Its target entry $z_e$ (called $t_e$ in Appendix~\ref{model}) goes from zero to $U_e$. Spoke $i$ has width $W_i$ and leaf share $y_i$, initially $d_i$ and finally $c_i$. With $\partial$ denoting outflow minus inflow,
+\[
+ y_i=d_i-(\partial z)_i,\qquad c_i=d_i-(\partial U)_i .
+\]
+At $v$ all spokes are interior, so ordinary coordinates can decrease independently. They determine the spoke shares, so there are $D$ ordinary coordinates. Their reward coefficients are nonnegative, strictly positive for a unique optimum.
+
+\paragraph{Reading an edge.}
+Columns with two positive shares form the open graph on rows. Fixing all other columns leaves its cycle space. Thus vertices correspond to forests and adjacency to cycle rank one at the midpoint. Parallel edges count.
+
+\input{star/contraction}
+
+\paragraph{A prefix certificate.}
+Move the center end of each incident ordinary arc to a separate private leaf. Add a spoke of width $2U_e+2$ with share $U_e+1\pm z_e$ as balance requires. It stays open. Elimination preserves the face affinely. Private leaves lie on no ordinary cycle and do not count toward $\ell$.
+
+A \emph{prefix} starts at $x$, stays in $F$, traverses whole edges with nondecreasing $z$, and never reopens a closed spoke. At its final vertex we require the residual arcs ($z_e<U_e$) to be acyclic and each leaf to have at most one open ordinary exit. The center and the leaves with open spokes form the \emph{center block} $B$. An exit of $B$ is an open ordinary arc from $B$ to its complement. The \emph{peak} counts the maximum number of such exits over the vertices of the prefix, including the last.
+
+\begin{lemma}[Completing the path]\label{star:complete}
+At the end of a prefix with $b$ full ordinary columns and $h$ original spokes at bounds, at most $(D-b)+(\ell-h)$ further edges suffice to reach $v$ with nondecreasing $z$.
+\end{lemma}
+\begin{proof}
+Fix a topological order of the residual graph. Each component of the open ordinary forest is directed toward a unique sink and has at most one open spoke. A leaf is active if its spoke is open and it has residual outflow. Choose an active $s$ whose component sink is latest in the order. Follow the open exit whenever present, otherwise any residual exit, until reaching a leaf $t$ with no residual exit.
+
+The path first reaches its own component sink, then visits only later vertices. Every vertex in another active component is at or before its own sink, so the path misses that component. In an inactive component with an open spoke, the spoke is at the sink, where the path stops.
+
+Adding the path to the open ordinary forest preserves acyclicity and outdegree at most one. Any undirected cycle would be directed. The resulting component is a tree, with just two spokes open during the move, at $s$ and $t$. Move by the minimum of $y_s$ and all residual amounts along the path. At $t$ total residual inflow equals $c_t-y_t$, so the last arc limits the gain to at most that amount. The first bound breaks the unique cycle, giving a full edge and preserving the exit condition.
+
+If work remains but no leaf is active, take a source $s$ with residual outflow. It has $y_s>c_s$ by balance, hence $y_s=W_s$ by inactivity. Its total remaining outflow is $W_s-c_s<W_s$. The same path rule applies. This source cannot later empty, since it has no residual inflow.
+
+A step filling no ordinary column empties its starting spoke. A zero spoke can reopen only at a sink, which cannot start a later step. An initially upper-bound spoke first moves as a source when no leaf is active. Private leaves cannot empty. Each extra step therefore uses a distinct initially open original spoke. This finite budget proves termination.
+\end{proof}
+
+\begin{corollary}\label{star:budget}
+Any prefix gives a nondecreasing path of at most $D+\ell$ edges, strictly improving for a unique maximizer.
+\end{corollary}
+\begin{proof}
+Each prefix step fills a column or closes a spoke, events that cannot repeat. Add the resulting $b+h$ bound to Lemma~\ref{star:complete}. Every step changes $z$.
+\end{proof}
+
+\begin{rcprocedure}{alg:completion}{Completing an acyclic remainder on a star}
+\rcstep{Fix a topological order. Repeat while residual arcs remain.}
+\rcstep[1]{Find each open ordinary component's sink. Choose an active $s$ with latest sink, or if none is active, a source $s$ with residual outflow.}
+\rcstep[1]{Build $P$ from $s$ to a residual sink $t$, taking the open exit whenever possible and any residual exit otherwise.}
+\rcstep[1]{For $\theta=\min\{y_s,\min_{e\in P}(U_e-z_e)\}$, add $\theta$ to $z_e$ on $P$ and to $y_t$, subtract it from $y_s$ and record one edge.}
+\end{rcprocedure}
+
+\paragraph{Finding a prefix.}
+Algorithm~\ref{alg:completion} allows one open exit per leaf. One for the entire center block can be insufficient (Appendix~\ref{starpairs}). Appendix~\ref{starblocks} clears backward transfers so blocks meet only at the center. For singleton and cycle blocks, order search takes $O(3^\ell(D+\ell))$ operations and construction given a passing order takes $O((D+\ell)^2)$ on the reduced input.

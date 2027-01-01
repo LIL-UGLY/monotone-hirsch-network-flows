@@ -1,0 +1,25 @@
+\clearpage
+\subsection{Finding and using an ordered partition}
+The order determines which transfers must finish before the local moves begin. For example, the six leaves in Figure~\ref{fig:order} form one strongly connected component. Only one transfer needs to be filled before the two halves can run separately.
+
+\paragraph{A subset recurrence.}
+Let $V$ be the set of real leaves. Start with $P(\varnothing)=1$. For each reached set $S$, try every nonempty $A\subseteq V\setminus S$, putting $T=V\setminus(S\cup A)$. Mark $P(S\cup A)=1$ and store a predecessor if both tests pass.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\topsep}{1pt}
+\item Check \eqref{star:width} for each $i\in A$ and compute $d'_i$.
+\item Accept a singleton or simple directed cycle block. For other blocks, require a verified local prefix as defined above.
+\end{enumerate}
+For a fixed choice of local test, feasibility of the next block depends only on $S,A$. Every earlier block treated all later leaves alike when computing its incoming width. Thus an induction on $|S|$ proves that $P(V)=1$ exactly when the chosen tests admit an ordered partition. Following predecessors gives an order to which Theorem~\ref{star:order} applies. A negative result concerns only the tests used.
+
+\begin{rcprocedure}{alg:blocks}{Finding an order for singleton and directed cycle blocks}
+\rcstep{Initialize the set of reached masks to $\{\varnothing\}$. Process masks $S$ by increasing cardinality. Skip unreached masks.}
+\rcstep[1]{For each nonempty $A\subseteq V\setminus S$, let $T=V\setminus(S\cup A)$. Skip the pair if any leaf of $A$ fails \eqref{star:width}.}
+\rcstep[1]{If $|A|>1$, merge parallel copies in the induced digraph for this test only. Require one predecessor and one successor per leaf, and a connected underlying graph.}
+\rcstep[1]{Mark $S\cup A$ reached. On its first visit store $S$ as its predecessor.}
+\rcstep{If $V$ is reached, follow its predecessor chain back to $\varnothing$ and reverse the list of successive differences. Otherwise report failure of this test.}
+\end{rcprocedure}
+
+\paragraph{Running time.}
+On the reduced input let $M=D+\ell$. Count exact arithmetic, comparisons and index operations. In Algorithm~\ref{alg:blocks}, at most $3^\ell$ disjoint pairs $(S,A)$ need examination. Scanning the columns and checking distinct successors, indegrees and connectivity after merging parallel copies takes $O(M)$ operations per pair, for $O(3^\ell M)$ time. The table with predecessors uses $O(\ell2^\ell)$ bits with one subset mask per state. Assume an index word holds a subset or input address. Exhaustive searches for more general local prefixes cost extra.
+
+Given a passing order of singleton and cycle blocks, the reduced path can be output in $O(M^2)$ arithmetic operations and comparisons. Scan the graph once per step to find a directed cycle of the selected successors or to compute component sinks in reverse topological order. Recover the moving path, find its first bound and update all coordinates in $O(M)$ time. There are at most $M$ steps. For rational input one may clear denominators once. Integral updates and the column bounds keep the bit lengths polynomial in the input length.

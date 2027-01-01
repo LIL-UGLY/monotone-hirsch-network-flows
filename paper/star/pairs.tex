@@ -1,0 +1,21 @@
+\clearpage
+\subsection{A sharp peak bound}
+\begin{theorem}\label{star:sharp}
+Under the width hypotheses of Theorem~\ref{star:force}, suppose every pair is low or high and at least one is low. The least possible peak number of exits during a prefix equals the number of low pairs. A prefix attaining this minimum extends to a path of $D+\ell/2$ edges. In a nondegenerate complete transportation table this is the undirected distance.
+\end{theorem}
+
+\begin{proof}Fill every arc between pairs separately in any order. The two affected spokes remain open by the margin hypothesis, so each transfer is an edge. Process all high pairs before any low pair. Let $a_i,a_j$ be the shares just before processing pair $ij$. Figure~\ref{fig:pairplot} illustrates the two possible first blockers.
+\par
+\input{star/pairplot}
+\par
+First increase $z_{ij}$ by $t=\min(a_i,W-a_j)$. Then increase both internal coordinates by $U_{ij}-t$, filling $ij$. The unfinished amount on $ji$ is
+\[
+ s=U_{ji}-U_{ij}+t=c_i-a_i+t>0.
+\]
+Indeed $s=c_i$ when $t=a_i$, and $s=W-c_j$ otherwise. Here $0<t<W$ and $U_{ij}-t>0$. The first edge uses two spokes. The second uses the parallel pair. Other pairs touch this subgraph only at the center. Their open columns form forests, so each moving midpoint still has cycle rank one.
+
+A high pair closes spoke $j$ at $W$. Its temporary exit from $i$ disappears on the second step. A low pair closes spoke $i$ at zero and leaves an exit from $j$ after the second step. The residual arcs now form a matching. The peak therefore equals the lower bound in Theorem~\ref{star:force}. Finally complete each $ji$ by $s$ along the spoke path, restoring both shares. The two internal columns of each pair took three edges in all.
+
+
+For the full-table lower bound apply Lemma~\ref{hitpaths}. From each pair retain one of its two internal columns. Its width is at least $W$ and its path consists of that pair's two spokes. The $\ell/2$ paths are edge-disjoint, so every path, including one leaving $F$, costs at least $D+\ell/2$.
+\end{proof}

@@ -1,0 +1,24 @@
+\clearpage
+\section{Ordered blocks of leaves}\label{starblocks}
+Return to the general star model of Section~\ref{star}. Separate the original leaves into ordered blocks. For a block $A$ write $S$ for the earlier leaves and $T$ for the later ones. Let $U(i,S)$ be the total width of ordinary arcs from $i$ to $S$, and define $U(T,i)$ similarly. Require
+\begin{equation}\label{star:width}
+ U(i,S)<d_i,\qquad U(T,i)<W_i-d_i \qquad (i\in A).
+\end{equation}
+\begin{theorem}\label{star:order}
+Suppose \eqref{star:width} holds and each nonsingleton block induces a directed simple cycle after parallel arcs are identified. Then a prefix exists. More generally, each block may instead supply a local prefix from the adjusted shares below. In either case the path has at most $D+r-1$ edges.
+\end{theorem}
+\paragraph{What a local prefix certifies.}
+Start all internal coordinates at zero with the adjusted shares $d'_i$ below. In the subsystem on $A$ and row 0, require a path of whole edges, nondecreasing in every internal ordinary coordinate, that never reopens a closed spoke. At its last vertex the unfinished internal arcs must be acyclic, with at most one open ordinary exit per leaf. Use the original column bounds and $y_i=d'_i-(\partial_A z)_i$, where $\partial_A$ includes internal arcs only. The center equation follows by summing over the leaves.
+
+\begin{proof}Fill all arcs from later to earlier blocks in any order. Each move uses just the column and its two spokes. By \eqref{star:width} both spokes stay open throughout. Leave other interblock arcs and ordinary columns at the center untouched. The new share of leaf $i$ is
+\[
+ d'_i=d_i-U(i,S)+U(T,i).
+\]
+\paragraph{Choosing a cycle.}Within a cycle block, contract its open spokes locally. Until a cycle direction runs out of columns, each leaf has residual outflow. Choose one outgoing residual arc, possibly a loop, at every local quotient vertex containing a leaf. Retain its open exit if present. Following these choices must yield a directed cycle, possibly a loop. Apply the single-exit rule locally. Its invariant starts afresh here since all internal coordinates are zero, even if a previously processed block has an open exit from the center. Each step fills a column or closes a spoke. Stop as soon as some cycle direction is exhausted.
+
+\paragraph{Assembly.}The same construction works with any certified local prefix from $d'$. There is no requirement that filling all internal arcs in isolation would leave feasible shares. Different open subgraphs meet only at row 0, since all interblock columns are at bounds. Their cycle ranks therefore add, both at vertices and at step midpoints. A paused block cannot destroy adjacency in a moving block.
+
+The residual interblock arcs all go forward. A directed cycle would have to lie inside one block, which the local prefixes exclude. Apply Corollary~\ref{star:budget} once to the assembled state.\end{proof}
+
+\paragraph{A case requiring no search.}
+If every strongly connected component of the ordinary leaf graph is a singleton or a directed cycle up to parallel copies, list those components in topological order. All backward widths vanish, so \eqref{star:width} holds whatever the spoke widths. This case also admits the local order test in Appendix~\ref{order}. The advantage of using \eqref{star:width} is that it can cut through a strongly connected component.

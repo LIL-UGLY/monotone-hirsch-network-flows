@@ -1,0 +1,30 @@
+% Common scale, 72 units per side in both graphs.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\t/\q/\lab/\entry in {0/10/62/Low/10,8.12/17/55/High/55}{
+  \begin{scope}[shift={(\x,0)}]
+  \node[tag,anchor=west] at (1,4.79) {\lab\ pair\quad $a_i=a_j=\entry$};
+  \begin{scope}[shift={(1,.35)},x=.046cm,y=.046cm]
+    \fill[lightsea] (0,0)--(\t,0)--(72,\q)--(72,72)--(\q,72)--(0,\t)--cycle;
+    \draw[edge,thin] (0,0) rectangle (72,72);
+    \draw[sea,thin] (0,\t)--(\q,72);
+    \draw[navy,->,>=stealth] (0,0)--(84,0) node[right] {$z_{ij}$};
+    \draw[navy,->,>=stealth] (0,0)--(0,82) node[left] {$z_{ji}$};
+    \node[below left,font=\footnotesize] at (-5,0) {$0$};
+    \node[below,font=\footnotesize] at (72,0) {$72$};
+    \node[left,font=\footnotesize] at (0,72) {$72$};
+    \draw[move] (0,0)--(\t,0);
+    \draw[rust,->,>=stealth,line width=1.5pt] (\t,0)--(72,\q);
+    \draw[move] (72,\q)--(72,72);
+    \foreach \a/\b in {0/0,\t/0,72/\q,72/72}{\fill[navy] (\a,\b) circle[radius=1.6pt];}
+    \node[below,font=\footnotesize] at ({\t+4},0) {$(\t,0)$};
+    \node[above right,font=\footnotesize] at (72,72) {$(72,72)$};
+    \draw[edge] (73,\q)--(80,\q);
+    \node[right,font=\footnotesize,text=rust] at (80,\q) {$(72,\q)$};
+    \node[text=rust,font=\footnotesize,rotate=45,below] at ({36+\t/2},{\q/2}) {$+\q$};
+  \end{scope}
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{For $W=U_{ij}=U_{ji}=72$, the shaded region is the feasible set of the two ordinary coordinates with other transfers fixed. The first two moves belong to the prefix. Along the diagonal, $y_i=0$ in the left panel and $y_j=72$ in the right. The final vertical move is deferred until all pairs have been processed.}\label{fig:pairplot}
+\end{figure}

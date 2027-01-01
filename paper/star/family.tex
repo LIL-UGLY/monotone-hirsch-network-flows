@@ -1,0 +1,42 @@
+\clearpage
+\subsection{Unequal widths on every pair of leaves}
+Let $\ell=4k\ge8$ and $r=\ell+1$. Pair consecutive leaves, with the first $2k$ leaves low and the last $2k$ high. Between every two distinct leaves place one ordinary column in each direction. The following integer data make opposite widths unequal on every pair of leaves. Set
+\[
+ K=2(\ell-2)+1,\qquad W=(8K+8)r,\qquad g=(2K+1)r .
+\]
+All spokes have width $W$. Give each low leaf $d_i=g+1$ and each high leaf $d_i=W-g+1$. Determine $c$ by row balance.
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+\micro{Leaves $i<j$} & \micro{Width $i\to j$} & \micro{Width $j\to i$}\\
+\midrule
+Partners & $W+r$ & $W$\\
+Different pairs & $r$ & $2r$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each neighbor changes the net balance by at most $r$. Thus $|c_i-d_i|\le(\ell-1)r$ and $\max(O_i,I_i)\le(K-1)r$. Even at the target the distance to either bound is at least $g-1-(\ell-1)r>(K-1)r$. For a low pair the upper estimate on its total share is $2(g+1)+2(K-1)r=6Kr+2<W$. For a high pair the same estimate applies to the complementary shares.
+
+Every column width is divisible by $r$. All leaf margins are congruent to 1 modulo $r$, as is the center margin since $-\ell\equiv1\bmod r$. No nonempty proper row subset can balance any column subset. Thus the table is nondegenerate. Under complementation all row margins are $-1$ modulo $r$, giving the same conclusion.
+
+\begin{corollary}\label{star:dense}
+In each of the four orientations, the optimal peak number of exits is $\ell/4$. For these endpoints both the undirected distance and the shortest nondecreasing edge distance for any linear reward maximized at the target equal $D+\ell/2$, where $D=\ell(\ell-1)$. If the target is the unique maximizer, the same holds with strict improvement.
+\end{corollary}
+\begin{proof}
+There are $k$ pairs of each type. Swapping endpoints preserves the counts and complementation exchanges them. Apply Theorem~\ref{star:sharp} in each orientation. The path never decreases an ordinary coordinate, so the reward conclusions follow from Section~\ref{star}.
+\end{proof}
+\begin{table}[!htbp]\centering
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\micro{Leaves $\ell$} & \micro{Dimension $D$} & \micro{Peak exits} & \micro{Distance} & \micro{Budget $D+\ell$}\\
+\midrule
+8 & 56 & 2 & 60 & 64\\
+12 & 132 & 3 & 138 & 144\\
+16 & 240 & 4 & 248 & 256\\
+\bottomrule
+\end{tabular*}
+\caption{The peak grows with the number of leaves even though the path saves $\ell/2$ edges relative to the budget. All four orientations were replayed at each size.}\label{star:family}
+\end{table}
+
+\paragraph{Comparison with the tree tests.}
+Here the ordinary graph is complete on the leaves only. In Corollary~\ref{densecor} it includes the center as well. The present family fails all three tests of Appendices~\ref{balanced}, \ref{order} and~\ref{widthapp} applied directly. Opposite totals differ. Deleting the center leaves a complete bidirected graph. No branch has a single successor, and for any proposed priority $Y$ before $Z$ at branch $X$, the arc $Z\to X$ avoids $Y$. Finally, with the center alone removed, each leaf receives at least $W$ from its partner, exceeding its terminal share. This comparison concerns the tests on the entire instance. It leaves open other decompositions.

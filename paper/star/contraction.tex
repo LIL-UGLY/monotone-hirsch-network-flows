@@ -1,0 +1,27 @@
+% The open columns of the six-leaf witness after step nine.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[tag] at (3.35,3.25) {(a) Open columns on the original rows};
+\node[tag] at (12,3.25) {(b) Contract the two open spokes};
+\fill[lightsea,rounded corners=12pt] (2.86,-.01) rectangle (3.84,2.93);
+\node[hub] (o) at (3.35,1.46) {$0$};
+\foreach \i/\h in {1/2.50,2/.42}{
+  \node[vertex] (c\i) at (1.04,\h) {$c_\i$};
+  \node[vertex] (b\i) at (3.35,\h) {$b_\i$};
+  \node[vertex] (a\i) at (5.66,\h) {$a_\i$};
+  \draw[spoke] (o)--(b\i);
+  \draw[move] (c\i)--node[above,font=\small,text=sea] {$120$} (b\i);
+  \draw[move] (b\i)--node[above,font=\small,text=sea] {\ifnum\i=1 $41$\else $55$\fi} (a\i);
+}
+\draw[->,>=stealth,edge,line width=1.3pt] (6.53,1.46)--(8.51,1.46);
+\node[smalltext] at (7.52,1.82) {merge};
+\node[rounded corners=5pt,draw=sea,fill=lightsea,minimum width=1.55cm,minimum height=1.20cm,text=navy,align=center] (B) at (12,1.46) {$B$\\[-2pt]\scriptsize $0,b_1,b_2$};
+\foreach \i/\h in {1/2.50,2/.42}{
+  \node[vertex] (d\i) at (9.58,\h) {$c_\i$};
+  \node[vertex] (e\i) at (14.42,\h) {$a_\i$};
+  \draw[move] (d\i)--(B);
+  \draw[ghost] (B)--(e\i);
+}
+\end{tikzpicture}
+\caption{After step 9 of the example on page~\pageref{star:trace}, each leaf has at most one open outgoing ordinary column. The two dark spokes merge $b_1$ and $b_2$ with row 0. The dashed arrows then leave the same block. Only open columns are shown. Numbers are current ordinary entries at the tails.}\label{fig:contraction}
+\end{figure}

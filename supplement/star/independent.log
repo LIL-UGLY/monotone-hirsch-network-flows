@@ -1,0 +1,34 @@
+Pair Low hexagon OK 10 62 10
+Pair High hexagon OK 17 55 17
+Trace: step amount shares(c1 b1 a1 a2 b2 c2) full closed exits
+1 7 [288, 64, 127, 113, 64, 288] full 1 closed 0 exits 0
+2 48 [336, 16, 127, 113, 64, 288] full 1 closed 1 exits 1
+3 120 [336, 16, 127, 113, 64, 288] full 2 closed 1 exits 0
+4 127 [336, 143, 0, 113, 64, 288] full 2 closed 2 exits 0
+5 41 [336, 143, 0, 113, 64, 288] full 3 closed 2 exits 1
+6 48 [336, 143, 0, 113, 16, 336] full 3 closed 3 exits 2
+7 120 [336, 143, 0, 113, 16, 336] full 4 closed 3 exits 1
+8 113 [336, 143, 0, 0, 129, 336] full 4 closed 4 exits 1
+9 55 [336, 143, 0, 0, 129, 336] full 5 closed 4 exits 2
+10 113 [336, 143, 0, 113, 16, 336] full 6 closed 3 exits 1
+11 7 [336, 136, 0, 120, 16, 336] full 7 closed 3 exits 1
+12 120 [336, 16, 120, 120, 16, 336] full 8 closed 2 exits 0
+13 216 [120, 232, 120, 120, 16, 336] full 9 closed 1 exits 0
+14 216 [120, 232, 120, 120, 232, 120] full 10 closed 0 exits 0
+chain 0 states transitions dead DAG 1716 2728 581 0
+chain 1 states transitions dead DAG 1716 2728 581 0
+chain 2 states transitions dead DAG 1716 2728 581 0
+chain 3 states transitions dead DAG 1716 2728 581 0
+Dense 0 (8, 56, 2, 60, 64) high/low 2 2
+Dense 1 (8, 56, 2, 60, 64) high/low 2 2
+Dense 2 (8, 56, 2, 60, 64) high/low 2 2
+Dense 3 (8, 56, 2, 60, 64) high/low 2 2
+Dense 0 (12, 132, 3, 138, 144) high/low 3 3
+Dense 1 (12, 132, 3, 138, 144) high/low 3 3
+Dense 2 (12, 132, 3, 138, 144) high/low 3 3
+Dense 3 (12, 132, 3, 138, 144) high/low 3 3
+Dense 0 (16, 240, 4, 248, 256) high/low 4 4
+Dense 1 (16, 240, 4, 248, 256) high/low 4 4
+Dense 2 (16, 240, 4, 248, 256) high/low 4 4
+Dense 3 (16, 240, 4, 248, 256) high/low 4 4
+PASS

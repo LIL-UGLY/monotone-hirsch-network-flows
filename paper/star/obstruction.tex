@@ -1,0 +1,19 @@
+\section{How many exits must stay open?}\label{starpairs}
+Consider the shared star and the prefix definition in Section~\ref{star}. The following rule tries to keep just one exit from the entire center block.
+\paragraph{Single-exit rule.}Contract the open spokes. Choose a directed simple cycle of residual ordinary arcs, allowing a loop. Whenever a participating block has an open exit, use it. Lift through the unique spoke paths and move until the first bound. Initially no ordinary arc is open. Adding the cycle preserves outdegree at most one in the quotient. Thus the moving component has at most as many edges as vertices. It contains the chosen cycle, so its cycle rank is one. Lifting preserves this rank and the first bound breaks the cycle. Closed spokes stay fixed. Blocks only split, so $B$ retains at most one open exit. As soon as the ordinary graph of residual arcs \emph{before contraction} is acyclic, the rule has produced a prefix. It may also get stuck before then.
+
+\subsection{A forced exit from each low pair}
+Partition the leaves into pairs. All spokes have width $W$. Each pair $ij$ has exactly one ordinary column in each direction, both of width at least $W$. Other ordinary arcs connect different pairs. There are no ordinary arcs incident to 0. Let $O_i,I_i$ be the total outgoing and incoming widths at $i$ from these other arcs alone. Assume
+\[
+ \min\{d_i,c_i,W-d_i,W-c_i\}>\max\{O_i,I_i\}.
+\]
+Call $ij$ \emph{low} if $d_i+d_j+I_i+I_j<W$ and \emph{high} if $d_i+d_j-O_i-O_j>W$.
+
+\begin{theorem}\label{star:force}
+At the end of any prefix, each low pair forces a distinct exit of $B$. If there are at least two low pairs and at least two high pairs, the single-exit rule fails in all four orientations described below.
+\end{theorem}
+
+\begin{proof}For a low pair, $0<y_i+y_j<W$ throughout. If both spokes stayed open, neither internal arc could be open at a vertex. Breaking the directed two-cycle would require a full transfer of at least $W$ in one step. The two spokes and the moving column already form the unique cycle, so this would change each interior share by at least $W$.
+
+Since the prefix never reopens a closed spoke, one share, say $y_i$, is zero at the end and $j$ is in $B$. If $j\to i$ were full, the remaining inflow could restore at most $I_i<c_i$. Thus $i\to j$ is full. Writing $\Delta_i$ for net inflow from other pairs, $z_{ji}=U_{ij}-d_i-\Delta_i>0$. This gives the required open exit. Distinct pairs use distinct arcs.\par
+\paragraph{Four orientations.}Write $E^R$ for the reversed arc list. Swapping endpoints replaces $(E,d,z)$ by $(E^R,c,U-z)$, reversing the complete path. Complementation gives $(E^R,W-d,z)$ and replaces $y$ by $W-y$. Combining both gives $(E,W-c,U-z)$. Swapping preserves the low test since $d_i+d_j+I_i+I_j=c_i+c_j+O_i+O_j$. Complementing all shares and reversing the arcs exchanges low and high. In particular, swapping endpoints reverses the \emph{complete} path. We apply the prefix argument anew to the swapped instance. Only the faces correspond. The full table margins may change.\end{proof}

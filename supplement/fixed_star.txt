@@ -1,0 +1,6 @@
+3 starts 67 pivots 555 vanishing 718
+4 starts 68 pivots 807 vanishing 991
+5 starts 69 pivots 1134 vanishing 1332
+6 starts 70 pivots 1444 vanishing 1658
+7 starts 71 pivots 1744 vanishing 1967
+8 starts 72 pivots 2073 vanishing 2304
